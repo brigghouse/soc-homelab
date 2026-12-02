@@ -42,6 +42,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`scripts/common/`](scripts/common) | Installs Sysmon and the Wazuh agent, enables PowerShell logging |
 | [`configs/sysmon/`](configs/sysmon) | My Sysmon configuration, tuned for this lab |
 | [`configs/wazuh/`](configs/wazuh) | Agent log collection and **custom detection rules** (`local_rules.xml`) |
+| [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
 | [`incidents/`](incidents) | Incident reports written from real alerts in this lab |
 | [`docs/`](docs) | Build guide, detections, simulations |
@@ -59,6 +60,12 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | 100130 | Registry Run key persistence | T1547.001 Run Keys | 10 |
 
 How each rule works and how I tested it: [docs/03-detections.md](docs/03-detections.md)
+
+### Portable detections (Sigma)
+
+[![detections](https://github.com/brigghouse/soc-homelab/actions/workflows/detections.yml/badge.svg)](https://github.com/brigghouse/soc-homelab/actions/workflows/detections.yml)
+
+The same ideas, plus credential-access coverage (Kerberoasting, DCSync, LSASS access), written as **13 Sigma rules** in [`detections/`](detections). Each rule is validated with `sigma check`, unit-tested against true- and false-positive events with pytest, and converted to Splunk SPL and Elastic queries in CI.
 
 ## Quick start
 
@@ -83,7 +90,7 @@ Everything here runs **only inside this isolated lab**. The simulations are beni
 
 ## Skills demonstrated
 
-Active Directory · Windows Server · Sysmon · Wazuh (SIEM/XDR) · log analysis · detection engineering · MITRE ATT&CK · incident reporting · PowerShell · VirtualBox networking
+Active Directory · Windows Server · Sysmon · Wazuh (SIEM/XDR) · Sigma · Splunk SPL · Elastic/ECS · CI with GitHub Actions · log analysis · detection engineering · MITRE ATT&CK · incident reporting · PowerShell · VirtualBox networking
 
 ## License
 
