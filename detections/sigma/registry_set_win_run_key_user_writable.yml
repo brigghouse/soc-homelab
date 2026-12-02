@@ -1,0 +1,31 @@
+title: Run Key Persistence to a User-Writable Path
+id: ab44df1c-94f8-433f-ba51-6f220658bc9e
+status: test
+description: Detects a value written under a Run or RunOnce key that points to a user-writable folder (AppData, Temp, Public, ProgramData).
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_key:
+        TargetObject|contains:
+            - '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\'
+            - '\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\'
+    selection_path:
+        Details|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+            - '\ProgramData\'
+    filter_onedrive:
+        Details|contains: '\Microsoft\OneDrive\OneDrive.exe'
+    condition: all of selection_* and not filter_onedrive
+falsepositives:
+    - Per-user applications (Teams, Spotify, Discord) install themselves this way; maintain an allowlist
+level: medium

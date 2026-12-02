@@ -1,0 +1,14 @@
+[
+  {
+    "Provider_Name": "Service Control Manager",
+    "EventID": 7045,
+    "ServiceName": "btobsvc",
+    "ImagePath": "%COMSPEC% /Q /c echo whoami ^> \\\\127.0.0.1\\C$\\out.txt > C:\\Windows\\Temp\\x.bat & cmd.exe /c C:\\Windows\\Temp\\x.bat"
+  },
+  {
+    "Provider_Name": "Service Control Manager",
+    "EventID": 7045,
+    "ServiceName": "Updater",
+    "ImagePath": "C:\\Users\\Public\\svc.exe"
+  }
+]

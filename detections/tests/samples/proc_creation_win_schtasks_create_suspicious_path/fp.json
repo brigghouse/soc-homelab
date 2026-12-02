@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks /query /fo LIST",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks /create /tn Defrag /tr C:\\Windows\\System32\\defrag.exe /sc weekly",
+    "ParentImage": "C:\\Windows\\System32\\svchost.exe"
+  }
+]

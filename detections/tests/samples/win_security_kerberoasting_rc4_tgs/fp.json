@@ -1,0 +1,16 @@
+[
+  {
+    "EventID": 4769,
+    "ServiceName": "DC01$",
+    "TicketEncryptionType": "0x17",
+    "Status": "0x0",
+    "TargetUserName": "jdoe@LAB.LOCAL"
+  },
+  {
+    "EventID": 4769,
+    "ServiceName": "svc_sql",
+    "TicketEncryptionType": "0x12",
+    "Status": "0x0",
+    "TargetUserName": "jdoe@LAB.LOCAL"
+  }
+]

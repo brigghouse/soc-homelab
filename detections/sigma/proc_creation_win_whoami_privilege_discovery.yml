@@ -1,0 +1,34 @@
+title: Whoami Privilege or Group Discovery From a Script Host
+id: a40d02f2-063b-4820-8667-7ff6c288d01d
+status: test
+description: Detects whoami /priv, /groups or /all launched by a shell or script host, a common first command after a foothold.
+references:
+    - https://attack.mitre.org/techniques/T1033/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\whoami.exe'
+        CommandLine|contains:
+            - '/priv'
+            - '/groups'
+            - '/all'
+    selection_parent:
+        ParentImage|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+    condition: all of selection*
+falsepositives:
+    - Admins troubleshooting permissions; low severity, use as correlation context
+level: low

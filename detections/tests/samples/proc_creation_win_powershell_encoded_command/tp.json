@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "CommandLine": "pwsh -EncodedCommand dwBoAG8AYQBtAGkA ",
+    "ParentImage": "C:\\Windows\\explorer.exe"
+  }
+]

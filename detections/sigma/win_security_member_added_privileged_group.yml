@@ -1,0 +1,31 @@
+title: Member Added to a Privileged Group
+id: 5c9a1080-cf19-4eac-9b65-9d74481243f1
+status: test
+description: Detects a member being added to Domain Admins, Enterprise Admins, Schema Admins or the built-in Administrators group (Security 4728, 4732, 4756).
+references:
+    - https://attack.mitre.org/techniques/T1098/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_event:
+        EventID:
+            - 4728
+            - 4732
+            - 4756
+    selection_group:
+        TargetUserName:
+            - 'Domain Admins'
+            - 'Enterprise Admins'
+            - 'Schema Admins'
+            - 'Administrators'
+    condition: all of selection_*
+falsepositives:
+    - Approved change by the AD team; check for a matching change ticket
+level: high

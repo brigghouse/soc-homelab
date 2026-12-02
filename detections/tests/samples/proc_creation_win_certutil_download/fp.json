@@ -1,0 +1,7 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "certutil -store my"
+  }
+]

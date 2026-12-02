@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\whoami.exe",
+    "CommandLine": "whoami",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "Image": "C:\\Windows\\System32\\whoami.exe",
+    "CommandLine": "whoami /groups",
+    "ParentImage": "C:\\Program Files\\ManageEngine\\agent.exe"
+  }
+]

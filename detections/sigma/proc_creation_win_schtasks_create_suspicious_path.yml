@@ -1,0 +1,31 @@
+title: Scheduled Task Created Pointing to a User-Writable Path
+id: b8b09a51-4d8a-446f-a076-cf1fea642c2b
+status: test
+description: Detects schtasks.exe /create where the task runs something from a user-writable folder or through a script interpreter, a common persistence pattern.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    selection_target:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+            - 'powershell'
+            - 'cmd /c'
+            - 'mshta'
+    condition: all of selection_*
+falsepositives:
+    - Software updaters that install per-user tasks under AppData (check the task name and signer)
+level: medium

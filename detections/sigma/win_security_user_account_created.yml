@@ -1,0 +1,25 @@
+title: User Account Created
+id: bbc037f4-9d37-47ef-baf7-1c2db9ec0fac
+status: test
+description: Detects creation of a new local or domain user account (Security 4720). Low on its own; useful context when correlated with a privileged group add.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+    - https://attack.mitre.org/techniques/T1136/002/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.persistence
+    - attack.t1136.001
+    - attack.t1136.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    filter_machine:
+        TargetUserName|endswith: '$'
+    condition: selection and not filter_machine
+falsepositives:
+    - Normal joiner process run by the identity team
+level: low

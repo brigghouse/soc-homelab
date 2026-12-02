@@ -1,0 +1,14 @@
+[
+  {
+    "EventType": "SetValue",
+    "TargetObject": "HKU\\S-1-5-21-1-2-3-1104\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\OneDrive",
+    "Details": "\"C:\\Users\\jdoe\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe\" /background",
+    "Image": "C:\\Users\\jdoe\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe"
+  },
+  {
+    "EventType": "SetValue",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\SecurityHealth",
+    "Details": "%windir%\\system32\\SecurityHealthSystray.exe",
+    "Image": "C:\\Windows\\System32\\svchost.exe"
+  }
+]

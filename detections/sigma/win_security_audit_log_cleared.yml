@@ -1,0 +1,21 @@
+title: Security Audit Log Cleared
+id: e4594c9a-99fd-4bcc-a4c2-a712d8483413
+status: test
+description: Detects the Security event log being cleared (Security 1102), which removes evidence.
+references:
+    - https://attack.mitre.org/techniques/T1070/001/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.defense-evasion
+    - attack.t1070.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+    - Lab rebuilds; very rare in production
+level: high

@@ -1,0 +1,14 @@
+[
+  {
+    "EventID": 4728,
+    "TargetUserName": "Domain Admins",
+    "MemberName": "CN=svc_backup2,OU=Users,DC=lab,DC=local",
+    "SubjectUserName": "jdoe"
+  },
+  {
+    "EventID": 4732,
+    "TargetUserName": "Administrators",
+    "MemberName": "CN=jdoe,OU=Users,DC=lab,DC=local",
+    "SubjectUserName": "helpdesk1"
+  }
+]

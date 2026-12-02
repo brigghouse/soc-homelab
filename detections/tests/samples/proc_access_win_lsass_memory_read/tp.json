@@ -1,0 +1,12 @@
+[
+  {
+    "SourceImage": "C:\\Users\\jdoe\\Downloads\\procdump64.exe",
+    "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+    "GrantedAccess": "0x1fffff"
+  },
+  {
+    "SourceImage": "C:\\Windows\\Temp\\m.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1010"
+  }
+]

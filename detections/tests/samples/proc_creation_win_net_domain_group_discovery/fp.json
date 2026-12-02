@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net use Z: \\\\fs01\\share",
+    "User": "LAB\\jdoe"
+  },
+  {
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net localgroup administrators",
+    "User": "LAB\\jdoe"
+  }
+]

@@ -1,0 +1,32 @@
+title: Domain Privileged Group Enumeration With net.exe
+id: 00bef812-f146-4f69-91c7-be6262c2d232
+status: test
+description: Detects net.exe or net1.exe listing domain groups or members of privileged groups, typical early reconnaissance after initial access.
+references:
+    - https://attack.mitre.org/techniques/T1069/002/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.discovery
+    - attack.t1069.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_group:
+        CommandLine|contains: ' group'
+        CommandLine|contains|all:
+            - '/do'
+    selection_priv:
+        CommandLine|contains:
+            - 'Domain Admins'
+            - 'Enterprise Admins'
+            - 'Schema Admins'
+    condition: selection_img and (selection_group or selection_priv)
+falsepositives:
+    - Helpdesk or admin scripts that check group membership; tune by user and host
+level: low

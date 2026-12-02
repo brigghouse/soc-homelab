@@ -1,0 +1,34 @@
+title: Service Installed With a Suspicious Image Path
+id: 5a3ceadb-03cc-4c35-8539-5f3538d4c656
+status: test
+description: Detects a new service (System 7045) whose image path is a shell, a script interpreter or a user-writable folder, as used by PsExec-style lateral movement and persistence.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+    - https://attack.mitre.org/techniques/T1569/002/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1543.003
+    - attack.t1569.002
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    selection_path:
+        ImagePath|contains:
+            - 'cmd.exe /c'
+            - 'cmd /c'
+            - 'powershell'
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+            - 'ADMIN$'
+    condition: all of selection*
+falsepositives:
+    - Installers that run from Temp during setup; check the service name and signer
+level: high

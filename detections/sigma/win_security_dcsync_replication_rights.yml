@@ -1,0 +1,29 @@
+title: Directory Replication Requested by a Non-DC Account (Possible DCSync)
+id: adb62d73-009f-43bf-8527-f08169d42386
+status: test
+description: Detects directory-service object access (Security 4662) using the DS-Replication-Get-Changes rights by an account that is not a domain controller machine account.
+references:
+    - https://attack.mitre.org/techniques/T1003/006/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.credential-access
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+    definition: 'Requires Audit Directory Service Access and a SACL on the domain object'
+detection:
+    selection:
+        EventID: 4662
+        AccessMask: '0x100'
+        Properties|contains:
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+            - '89e95b76-444d-4c62-991a-0facbeda640c'
+    filter_dc:
+        SubjectUserName|endswith: '$'
+    condition: selection and not filter_dc
+falsepositives:
+    - Azure AD Connect / Entra Connect sync account (MSOL_*); allowlist it explicitly
+level: high

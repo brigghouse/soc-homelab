@@ -1,0 +1,31 @@
+title: LSASS Process Memory Read by an Unexpected Process
+id: 73f53219-263d-4426-b706-263e73d47d96
+status: test
+description: Detects a process opening lsass.exe with access rights used by credential dumpers (Sysmon event 10).
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: Ian Brighouse
+date: 2026-12-02
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_access
+    product: windows
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    filter_system:
+        SourceImage|startswith:
+            - 'C:\Windows\System32\'
+            - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+    condition: selection and not filter_system
+falsepositives:
+    - EDR or backup agents installed outside System32; add them to the filter by full path
+level: high

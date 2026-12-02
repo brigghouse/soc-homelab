@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks /create /sc onlogon /tn Updater /tr C:\\Users\\Public\\upd.exe",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "CommandLine": "schtasks.exe /Create /SC DAILY /TN Sync /TR \"powershell -w hidden -f C:\\Users\\bob\\AppData\\Local\\s.ps1\"",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  }
+]

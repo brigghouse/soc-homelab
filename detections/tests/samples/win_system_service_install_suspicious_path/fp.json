@@ -1,0 +1,8 @@
+[
+  {
+    "Provider_Name": "Service Control Manager",
+    "EventID": 7045,
+    "ServiceName": "Wazuh",
+    "ImagePath": "\"C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe\""
+  }
+]

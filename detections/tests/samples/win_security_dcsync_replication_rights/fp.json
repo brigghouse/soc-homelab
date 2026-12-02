@@ -1,0 +1,14 @@
+[
+  {
+    "EventID": 4662,
+    "AccessMask": "0x100",
+    "SubjectUserName": "DC02$",
+    "Properties": "%%7688 {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+  },
+  {
+    "EventID": 4662,
+    "AccessMask": "0x10",
+    "SubjectUserName": "jdoe",
+    "Properties": "%%7684 {bf9679c0-0de6-11d0-a285-00aa003049e2}"
+  }
+]

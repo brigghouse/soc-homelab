@@ -1,0 +1,12 @@
+[
+  {
+    "Image": "C:\\Windows\\System32\\net.exe",
+    "CommandLine": "net group \"Domain Admins\" /domain",
+    "User": "LAB\\jdoe"
+  },
+  {
+    "Image": "C:\\Windows\\System32\\net1.exe",
+    "CommandLine": "net1 group /dom",
+    "User": "LAB\\jdoe"
+  }
+]

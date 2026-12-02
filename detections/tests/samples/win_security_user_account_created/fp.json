@@ -1,0 +1,12 @@
+[
+  {
+    "EventID": 4720,
+    "TargetUserName": "WS02$",
+    "SubjectUserName": "Administrator"
+  },
+  {
+    "EventID": 4722,
+    "TargetUserName": "svc_backup2",
+    "SubjectUserName": "jdoe"
+  }
+]

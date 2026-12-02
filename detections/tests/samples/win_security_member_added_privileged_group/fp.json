@@ -1,0 +1,8 @@
+[
+  {
+    "EventID": 4728,
+    "TargetUserName": "Marketing",
+    "MemberName": "CN=jdoe,OU=Users,DC=lab,DC=local",
+    "SubjectUserName": "helpdesk1"
+  }
+]

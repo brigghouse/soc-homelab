@@ -1,0 +1,8 @@
+[
+  {
+    "EventType": "SetValue",
+    "TargetObject": "HKU\\S-1-5-21-1-2-3-1104\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+    "Details": "C:\\Users\\jdoe\\AppData\\Roaming\\upd.exe",
+    "Image": "C:\\Windows\\System32\\reg.exe"
+  }
+]
