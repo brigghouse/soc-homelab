@@ -1,0 +1,1 @@
+((registry.path:(*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\* OR *\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\*)) AND (winlog.event_data.Details:(*\\AppData\\* OR *\\Temp\\* OR *\\Users\\Public\\* OR *\\ProgramData\\*))) AND (NOT winlog.event_data.Details:*\\Microsoft\\OneDrive\\OneDrive.exe*)

@@ -1,0 +1,1 @@
+(process.executable.caseless:(*\\net.exe OR *\\net1.exe)) AND ((process.command_line:*\ group* AND process.command_line:*\/do*) OR (process.command_line:(*Domain\ Admins* OR *Enterprise\ Admins* OR *Schema\ Admins*)))

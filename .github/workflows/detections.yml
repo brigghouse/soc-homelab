@@ -1,0 +1,29 @@
+name: detections
+
+on:
+  push:
+    paths: ["detections/**", ".github/workflows/detections.yml"]
+  pull_request:
+    paths: ["detections/**", ".github/workflows/detections.yml"]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: detections
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install -r requirements.txt
+      - name: Validate rules against the Sigma spec
+        run: sigma check sigma/
+      - name: Unit tests (true and false positive samples)
+        run: pytest -q tests
+      - name: Converted queries are up to date
+        run: |
+          tools/convert.sh
+          git diff --exit-code -- queries/ || (echo "Run tools/convert.sh and commit queries/" && exit 1)

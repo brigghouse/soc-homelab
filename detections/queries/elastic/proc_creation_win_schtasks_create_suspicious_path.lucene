@@ -1,0 +1,1 @@
+(process.executable.caseless:*\\schtasks.exe AND process.command_line:*\/create*) AND (process.command_line:(*\\AppData\\* OR *\\Temp\\* OR *\\Users\\Public\\* OR *powershell* OR *cmd\ \/c* OR *mshta*))

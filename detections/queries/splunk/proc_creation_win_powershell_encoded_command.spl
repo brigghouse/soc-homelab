@@ -1,0 +1,1 @@
+Image IN ("*\\powershell.exe", "*\\pwsh.exe") CommandLine IN ("* -enc *", "* -en *", "* -e *", "* -ec *", "* -encodedcommand *")

@@ -1,0 +1,1 @@
+Image="*\\whoami.exe" CommandLine IN ("*/priv*", "*/groups*", "*/all*") ParentImage IN ("*\\cmd.exe", "*\\powershell.exe", "*\\pwsh.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\mshta.exe", "*\\rundll32.exe")

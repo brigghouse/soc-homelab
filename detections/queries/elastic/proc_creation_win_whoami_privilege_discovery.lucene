@@ -1,0 +1,1 @@
+(process.executable.caseless:*\\whoami.exe AND (process.command_line:(*\/priv* OR *\/groups* OR *\/all*))) AND (process.parent.executable.caseless:(*\\cmd.exe OR *\\powershell.exe OR *\\pwsh.exe OR *\\wscript.exe OR *\\cscript.exe OR *\\mshta.exe OR *\\rundll32.exe))

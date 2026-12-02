@@ -1,0 +1,1 @@
+Image IN ("*\\net.exe", "*\\net1.exe") (CommandLine="* group*" CommandLine="*/do*") OR CommandLine IN ("*Domain Admins*", "*Enterprise Admins*", "*Schema Admins*")
