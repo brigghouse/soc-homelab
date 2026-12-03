@@ -2,7 +2,9 @@
 
 A small, fully virtualised Security Operations Centre lab: a Windows Active Directory domain sends Sysmon and Windows Security telemetry to a Wazuh SIEM. I generate attacker-like activity, build detections mapped to **MITRE ATT&CK**, triage the alerts and write incident reports.
 
-> Status: 🚧 in progress — see the checklist at the bottom.
+> Status: in progress. The configuration, detections and simulations are written and the Sigma
+> rules are tested in CI; the VMs are not built yet, so no alert from this lab exists yet. See the
+> checklist at the bottom.
 
 ## Why this lab
 
@@ -44,10 +46,13 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`configs/wazuh/`](configs/wazuh) | Agent log collection and **custom detection rules** (`local_rules.xml`) |
 | [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
-| [`incidents/`](incidents) | Incident reports written from real alerts in this lab |
+| [`incidents/`](incidents) | Report template; reports will be written from this lab's alerts once it is running |
 | [`docs/`](docs) | Build guide, detections, simulations |
 
 ## Detections
+
+Seven alerting rules in `local_rules.xml`; an eighth, 100100, is the base rule that tags each
+failed logon so 100101 can count them.
 
 | Rule ID | Detection | ATT&CK | Level |
 |---|---|---|---|
