@@ -56,7 +56,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
 
-The latest host-side inventory is [`docs/evidence/host-inventory-2026-12-04.md`](docs/evidence/host-inventory-2026-12-04.md). It records VirtualBox metadata only; it does not claim guest health or observed alerts.
+Host-side inventories are in [`docs/evidence/`](docs/evidence). The [`WAZUH01 first-boot note`](docs/evidence/wazuh-first-boot-2026-12-04.md) records that Ubuntu reached its login prompt, while the dashboard and agent/event path remain unconfirmed.
 
 ## Detections
 
