@@ -56,6 +56,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`incidents/`](incidents) | Report template; reports will be written from this lab's alerts once it is running |
 | [`docs/06-shift-operations.md`](docs/06-shift-operations.md) | Analyst queue, prioritisation, case decisions and shift handover; the included exercise pack is explicitly tabletop/synthetic |
 | [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
+| [`tools/wazuh-evidence-bundler/`](tools/wazuh-evidence-bundler) | Privacy-minimized case stub from a local Wazuh JSONL export, with source-line references and an input fingerprint |
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
 

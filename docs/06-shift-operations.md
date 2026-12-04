@@ -69,3 +69,5 @@ Use [`incidents/exercises/shift-001-queue.csv`](../incidents/exercises/shift-001
 ## Queue hygiene helper
 
 Run [`tools/shift-queue-review`](../tools/shift-queue-review/) against an exercise or analyst queue to check required fields, duplicate IDs, allowed disposition labels and handover notes. The helper flags guidance text that has not become a recorded analyst disposition. On exercise-tagged queues it explicitly warns against inferring operational SLAs, MTTA, MTTR or analyst performance. It does not validate SIEM source events or replace analyst review.
+
+When Wazuh alert ingestion is available, [`tools/wazuh-evidence-bundler`](../tools/wazuh-evidence-bundler/) can index a local JSONL export by source line and alert ID, hash the exact export, and create an unassessed case stub. It omits raw logs and common identifying fields from the bundle. Preserve the unmodified source export under appropriate local access controls; a hash alone does not establish authenticity or chain of custody.
