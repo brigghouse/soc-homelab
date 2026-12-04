@@ -2,9 +2,13 @@
 
 A small, fully virtualised Security Operations Centre lab: a Windows Active Directory domain sends Sysmon and Windows Security telemetry to a Wazuh SIEM. I generate attacker-like activity, build detections mapped to **MITRE ATT&CK**, triage the alerts and write incident reports.
 
-> Status: in progress. The configuration, detections and simulations are written and the Sigma
-> rules are tested in CI; the VMs are not built yet, so no alert from this lab exists yet. See the
-> checklist at the bottom.
+> Status: in progress. The Sigma rules are validated in CI. A local inventory on 2026-12-04
+> found VirtualBox definitions for DC01, WS01 and WAZUH01 plus the isolated LabNet network; all
+> three VMs were powered off. Guest boot, domain health, agent connectivity and alert ingestion
+> remain unconfirmed. This repository contains no lab-observed incident reports yet.
+
+This is one of five connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
+for evidence boundaries and current milestones.
 
 ## Why this lab
 
@@ -47,6 +51,8 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
 | [`incidents/`](incidents) | Report template; reports will be written from this lab's alerts once it is running |
+| [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
+| [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
 
 ## Detections
@@ -71,6 +77,10 @@ How each rule works and how I tested it: [docs/03-detections.md](docs/03-detecti
 [![detections](https://github.com/brigghouse/soc-homelab/actions/workflows/detections.yml/badge.svg)](https://github.com/brigghouse/soc-homelab/actions/workflows/detections.yml)
 
 The same ideas, plus credential-access coverage (Kerberoasting, DCSync, LSASS access), written as **13 Sigma rules** in [`detections/`](detections). Each rule is validated with `sigma check`, unit-tested against true- and false-positive events with pytest, and converted to Splunk SPL and Elastic queries in CI.
+
+## Hybrid identity case correlator
+
+The offline [case correlator](docs/05-hybrid-identity-case-correlator.md) turns normalized sign-in and identity-audit events into evidence-linked JSON and Markdown. Its sample input is synthetic and its score is a heuristic for analyst review, not a probability or compromise verdict. It has no tenant or SIEM connection and takes no response actions.
 
 ## Quick start
 

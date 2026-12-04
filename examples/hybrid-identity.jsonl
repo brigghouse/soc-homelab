@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-04T09:02:00Z","source":"entra_signin","kind":"mfa_denied","actor":"alex@example.test","event_id":"evt-001","source_ip":"198.51.100.41","detail":"Synthetic MFA challenge denied"}
+{"timestamp":"2026-12-04T09:08:00Z","source":"entra_signin","kind":"signin_success","actor":"alex@example.test","event_id":"evt-002","source_ip":"198.51.100.41","risk":"high","detail":"Synthetic high-risk sign-in"}
+{"timestamp":"2026-12-04T09:21:00Z","source":"entra_audit","kind":"role_grant","actor":"alex@example.test","event_id":"evt-003","target":"Global Administrator","detail":"Synthetic role assignment event"}
+{"timestamp":"2026-12-04T10:30:00Z","source":"entra_signin","kind":"signin_success","actor":"sam@example.test","event_id":"evt-004","source_ip":"203.0.113.17","risk":"low","detail":"Synthetic ordinary sign-in; near-miss control"}

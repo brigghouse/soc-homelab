@@ -1,0 +1,48 @@
+# 05 — Hybrid identity case correlator
+
+## Purpose
+
+This offline Python tool turns a normalized JSONL export into an explainable identity investigation. It joins a small number of Entra-style sign-in and audit events, preserves event identifiers and fingerprints, and produces a JSON case plus a Markdown analyst report.
+
+It is a portfolio demonstration and triage aid. The sample data is synthetic; the score is a heuristic, not a probability. The tool does not connect to a tenant or SIEM, make a compromise verdict, or take response actions.
+
+## Run the synthetic example
+
+Requires Python 3.10 or later and no third-party packages:
+
+```console
+python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-identity.jsonl --out case-out
+```
+
+The command creates `case-out/case.json` and `case-out/case.md`. Do not commit real tenant exports or personal data.
+
+## Input contract
+
+Each non-empty JSONL line requires `timestamp` (ISO 8601 with timezone), `source`, `kind`, `actor`, and `event_id`. Optional fields are `source_ip`, `target`, `detail`, and `risk`. Keep the original export separately and document its source and collection time before relying on normalized events.
+
+## Correlation logic
+
+| Rule | Sequence | Window | Heuristic points |
+|---|---|---:|---:|
+| HYB-ID-001 | MFA denial followed by successful sign-in for the same actor and source IP | 30 min | 4 |
+| HYB-ID-002 | Medium/high-risk successful sign-in followed by a role, credential, or auth-method change by the same actor | 60 min | 6 |
+
+The score is capped at 10. Events are grouped by normalized actor and sorted by UTC time; event IDs are included in each signal so an analyst can pivot to source records. A SHA-256 fingerprint covers each canonical normalized JSON row. It detects changes to that row; it does not establish source authenticity or chain of custody.
+
+## Analyst workflow
+
+1. Preserve the original export and record its source, collection time, and time range.
+2. Run the parser against an explicitly authorized, minimized export.
+3. Pivot on the event IDs in the output and validate the sequence against source records.
+4. Check legitimate MFA retries, IP sharing, admin change tickets, clock skew, and missing telemetry.
+5. Record the analyst's own verdict, evidence for and against, and next action in the incident ticket.
+
+The parser only suggests sequences for review. It does not establish compromise or authorize account containment.
+
+## Limitations and next work
+
+- The input is normalized JSONL; there is no vendor-export adapter yet.
+- A shared address, duplicate event, missing event, or actor normalization error can change the output.
+- The heuristic is not calibrated against an operational population and must not be presented as model accuracy.
+- Add parser/rule tests and fixture-based true/near-miss coverage before describing this as validated detection logic.
+- Add export adapters only after agreeing on a stable schema and preserving source provenance.
