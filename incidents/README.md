@@ -10,7 +10,8 @@ For a local Wazuh JSONL export, [`tools/wazuh-evidence-bundler/`](../tools/wazuh
 
 | ID | Title | ATT&CK | Verdict |
 |---|---|---|---|
-| — | *(first report pending)* | | |
+| [LAB-OBS-001](lab-observed/LAB-OBS-001-encoded-powershell.md) | Benign encoded PowerShell detection validation | T1059.001, T1027 | Benign true positive — authorized lab simulation |
+| [LAB-OBS-002](lab-observed/LAB-OBS-002-temporary-account.md) | Temporary disabled account creation and cleanup | T1136 | Benign true positive — authorized lab simulation |
 
 Suggested first three:
 
