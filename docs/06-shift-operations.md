@@ -55,7 +55,7 @@ At shift end, give the next analyst a queue ordered by priority and due time. Fo
 
 ## Exercise
 
-Use [`incidents/exercises/shift-001-queue.csv`](../incidents/exercises/shift-001-queue.csv) as a 30-minute queue drill. Sort by priority, walk each disposition, then deliver a two-minute handover for the two unresolved items. Expected decisions and rationale are in [`incidents/exercises/SHIFT-001-answer-key.md`](../incidents/exercises/SHIFT-001-answer-key.md). The answer key is intentionally paired with the exercise so reviewers can see the assumptions; it is not telemetry evidence.
+Use [`incidents/exercises/shift-001-queue.csv`](../incidents/exercises/shift-001-queue.csv) as a 30-minute AD/Sysmon queue drill. Sort by priority, walk each disposition, then deliver a two-minute handover for the two unresolved items. Expected decisions and rationale are in [`incidents/exercises/SHIFT-001-answer-key.md`](../incidents/exercises/SHIFT-001-answer-key.md). For an identity-specific rehearsal, use [`SHIFT-002`](../incidents/exercises/SHIFT-002-hybrid-identity.md) and its queue row; it links the synthetic correlator fixture to evidence assessment and an acknowledged handover. Both packs are intentionally synthetic and are not telemetry evidence.
 
 ## Exit criteria for a lab-observed version
 

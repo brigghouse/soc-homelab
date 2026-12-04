@@ -77,7 +77,7 @@ How each rule works and how I tested it: [docs/03-detections.md](docs/03-detecti
 
 ## Queue and shift handover
 
-The [analyst workflow](docs/06-shift-operations.md) defines queue fields, exercise priorities, disposition language and minimum handover information. A five-alert tabletop pack is under [`incidents/exercises/`](incidents/exercises); it is not Wazuh telemetry or a lab-observed incident. The first lab-observed queue remains gated on confirming Wazuh ingestion.
+The [analyst workflow](docs/06-shift-operations.md) defines queue fields, exercise priorities, disposition language and minimum handover information. Two tabletop packs are under [`incidents/exercises/`](incidents/exercises); they include AD/Sysmon queue triage and hybrid-identity correlation with acknowledged handover. They are not Wazuh telemetry or lab-observed incidents. The first lab-observed queue remains gated on confirming Wazuh ingestion.
 
 ### Portable detections (Sigma)
 

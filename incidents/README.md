@@ -4,6 +4,8 @@ One file per investigation, named `INC-001-<short-name>.md`, written from **real
 
 The template follows the queue and handover contract in [`docs/06-shift-operations.md`](../docs/06-shift-operations.md). `incidents/exercises/` contains tabletop cards for practice; those cards are not incident reports and must not be listed below as lab-observed cases.
 
+Available practice packs: [SHIFT-001, AD/Sysmon queue triage](exercises/SHIFT-001-answer-key.md) and [SHIFT-002, hybrid-identity correlation and shift handover](exercises/SHIFT-002-hybrid-identity.md). Both are explicitly synthetic exercises.
+
 For a local Wazuh JSONL export, [`tools/wazuh-evidence-bundler/`](../tools/wazuh-evidence-bundler) can create a privacy-minimized case stub with line references and an input fingerprint. Keep the original export protected and outside Git unless it has been reviewed and redacted. The bundler does not assign priority or disposition; complete this incident template from the source records.
 
 | ID | Title | ATT&CK | Verdict |
