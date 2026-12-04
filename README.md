@@ -7,7 +7,7 @@ A small, fully virtualised Security Operations Centre lab: a Windows Active Dire
 > three VMs were powered off. Guest boot, domain health, agent connectivity and alert ingestion
 > remain unconfirmed. This repository contains no lab-observed incident reports yet.
 
-This is one of five connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
+This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
 for evidence boundaries and current milestones.
 
 ## Why this lab
