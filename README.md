@@ -10,7 +10,7 @@ A small, fully virtualised Security Operations Centre lab: a Windows Active Dire
 > off, agent connectivity and alert ingestion are unconfirmed, and no lab-observed incidents exist.
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
-for evidence boundaries and current milestones.
+for evidence boundaries and current milestones. The [junior SOC evidence matrix](docs/junior-soc-evidence-matrix.md)`ncompares role expectations with portfolio evidence and ranks the next proof gaps.
 
 ## Why this lab
 
