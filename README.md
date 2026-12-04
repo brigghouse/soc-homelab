@@ -120,3 +120,7 @@ Active Directory · Windows Server · Sysmon · Wazuh (SIEM/XDR) · Sigma · Spl
 ## License
 
 [MIT](LICENSE)
+
+### Shift queue quality review
+
+A small read-only [queue review helper](tools/shift-queue-review/) checks required case fields, duplicate queue IDs, priority labels, recorded dispositions and handover notes. It keeps exercise packs explicitly synthetic and warns against deriving operational SLA or analyst-performance claims from them. It validates record hygiene only; a clean report does not prove event provenance, detection accuracy or SIEM health.
