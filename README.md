@@ -4,10 +4,10 @@ A small, fully virtualised Security Operations Centre lab: a Windows Active Dire
 
 > Status: in progress. The Sigma rules are validated in CI. A local inventory on 2026-12-04
 > found VirtualBox definitions for DC01, WS01 and WAZUH01 plus the isolated LabNet network; all
-> three VMs were powered off. A later host-side WAZUH01 start accepted TCP on the local dashboard
-> port, but HTTPS timed out/reset; manager health and guest services remain unconfirmed. DC01/WS01
-> remain off, agent connectivity and alert ingestion are unconfirmed, and the repository contains
-> no lab-observed incident reports yet.
+> three VMs were powered off. Two later headless starts confirmed Ubuntu reaches its login prompt;
+> five HTTPS probes still timed out or reset, although the host TCP port accepted a connection on
+> one attempt. Manager/dashboard health and guest services remain unconfirmed. DC01/WS01 remain
+> off, agent connectivity and alert ingestion are unconfirmed, and no lab-observed incidents exist.
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
 for evidence boundaries and current milestones.
