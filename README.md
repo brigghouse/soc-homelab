@@ -6,7 +6,7 @@ A small, fully virtualised Security Operations Centre lab: a Windows Active Dire
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
 for evidence boundaries and current milestones. The [junior SOC evidence matrix](docs/junior-soc-evidence-matrix.md) compares role expectations with portfolio evidence and ranks the next proof gaps.
-The [Wazuh evidence note](docs/evidence/wazuh-manager-logtest-2026-12-04.md) records service health, the simulated and agent-observed rule matches, and their limits. The redacted analyst cases are [LAB-OBS-001](incidents/lab-observed/LAB-OBS-001-encoded-powershell.md) and [LAB-OBS-002](incidents/lab-observed/LAB-OBS-002-temporary-account.md). The [dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records frontend status.
+The [Wazuh evidence note](docs/evidence/wazuh-manager-logtest-2026-12-04.md) records service health and observed rule matches; the [dashboard API access repair](docs/evidence/wazuh-api-access-restored-2026-12-04.md) records authenticated API verification. The redacted analyst cases are [LAB-OBS-001](incidents/lab-observed/LAB-OBS-001-encoded-powershell.md) and [LAB-OBS-002](incidents/lab-observed/LAB-OBS-002-temporary-account.md). The [dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records frontend status.
 
 ## Why this lab
 
