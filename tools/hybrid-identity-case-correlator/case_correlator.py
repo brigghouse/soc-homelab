@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
+import secrets
 from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -35,9 +37,16 @@ class Event:
     risk: str = ""
     evidence_sha256: str = ""
 
-    def public(self) -> dict[str, str]:
+    def public(self, aliases: dict[tuple[str, str], str] | None = None, redact: bool = False) -> dict[str, str]:
         row = asdict(self)
         row["timestamp"] = self.timestamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        if redact:
+            aliases = aliases or {}
+            for field in ("actor", "source_ip", "target"):
+                if row[field]:
+                    row[field] = aliases[(field, row[field])]
+            # Free-text fields can contain identifiers that the normalizer does not know about.
+            row.pop("detail", None)
         return row
 
 
@@ -145,6 +154,31 @@ def triage_priority(score: int) -> str:
     return "Informational"
 
 
+def build_aliases(events: list[Event]) -> dict[tuple[str, str], str]:
+    """Create report-local pseudonyms; the random key is never written to disk."""
+    key = secrets.token_bytes(32)
+    aliases: dict[tuple[str, str], str] = {}
+    values = {
+        "actor": {event.actor for event in events if event.actor},
+        "source_ip": {event.source_ip for event in events if event.source_ip},
+        "target": {event.target for event in events if event.target},
+    }
+    for field, items in values.items():
+        prefix = {"actor": "user", "source_ip": "ip", "target": "target"}[field]
+        for value in items:
+            digest = hmac.new(key, f"{field}:{value}".encode("utf-8"), hashlib.sha256).hexdigest()[:12]
+            aliases[(field, value)] = f"{prefix}-{digest}"
+    return aliases
+
+
+def redact_text(value: str, aliases: dict[tuple[str, str], str]) -> str:
+    """Replace known identifiers in rule explanations with their report-local aliases."""
+    originals = sorted(aliases, key=lambda item: len(item[1]), reverse=True)
+    for field, original in originals:
+        value = value.replace(original, aliases[(field, original)])
+    return value
+
+
 def assess_data_quality(events: list[Event]) -> list[str]:
     """Report coverage limits without interpreting missing telemetry as benign."""
     findings: list[str] = []
@@ -178,7 +212,9 @@ def render_markdown(
     quality_findings: list[str],
     input_sha256: str,
     source_counts: Counter[str],
+    aliases: dict[tuple[str, str], str] | None = None,
 ) -> str:
+    redact = aliases is not None
     priority = triage_priority(score)
     lines = [
         "# Hybrid identity investigation",
@@ -203,7 +239,7 @@ def render_markdown(
             lines.extend(
                 [
                     f"### {signal.rule_id}: {signal.title}",
-                    f"{signal.explanation}",
+                    f"{redact_text(signal.explanation, aliases or {}) if redact else signal.explanation}",
                     f"Evidence event IDs: {', '.join(signal.event_ids)}",
                     "",
                 ]
@@ -233,10 +269,10 @@ def render_markdown(
     lines.append("")
     lines.extend(["## Timeline", "", "| UTC | Source | Event | Actor | IP | Target | Evidence SHA-256 |", "|---|---|---|---|---|---|---|"])
     for event in events:
-        row = event.public()
+        row = event.public(aliases, redact)
         lines.append(
-            f"| {row['timestamp']} | {event.source} | {event.kind} | {event.actor} | "
-            f"{event.source_ip or '—'} | {event.target or '—'} | `{event.evidence_sha256[:16]}…` |"
+            f"| {row['timestamp']} | {event.source} | {event.kind} | {row['actor']} | "
+            f"{row['source_ip'] or '—'} | {row['target'] or '—'} | `{event.evidence_sha256[:16]}…` |"
         )
     lines.extend(
         [
@@ -268,6 +304,11 @@ def main() -> int:
         default="unspecified",
         help="operator-supplied origin classification; the tool cannot verify it",
     )
+    parser.add_argument(
+        "--redact-identities",
+        action="store_true",
+        help="pseudonymize actors/IPs/targets per report and omit free-text details",
+    )
     args = parser.parse_args()
 
     try:
@@ -276,6 +317,7 @@ def main() -> int:
         parser.error(str(exc))
 
     signals, score = detect(events)
+    aliases = build_aliases(events) if args.redact_identities else None
     quality_findings = assess_data_quality(events)
     input_sha256 = hashlib.sha256(args.events.read_bytes()).hexdigest()
     source_counts = Counter(event.source for event in events)
@@ -287,18 +329,23 @@ def main() -> int:
         "evidence_class_source": "operator-supplied; not independently verified",
         "triage_priority": triage_priority(score),
         "analyst_disposition": "not_recorded",
+        "identity_redaction": "report-local pseudonyms; free-text detail omitted" if aliases is not None else "disabled",
         "score": score,
         "input_sha256": input_sha256,
         "event_counts_by_source": dict(sorted(source_counts.items())),
         "data_quality_findings": quality_findings,
-        "signals": [asdict(signal) for signal in signals],
-        "events": [event.public() for event in events],
+        "signals": [
+            {**asdict(signal), "explanation": redact_text(signal.explanation, aliases or {})}
+            if aliases is not None else asdict(signal)
+            for signal in signals
+        ],
+        "events": [event.public(aliases, aliases is not None) for event in events],
         "disclaimer": "Heuristic output for analyst review; not a verdict and not an automated response.",
     }
     (args.out / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (args.out / "case.md").write_text(
         render_markdown(
-            events, signals, score, args.evidence_class, quality_findings, input_sha256, source_counts
+            events, signals, score, args.evidence_class, quality_findings, input_sha256, source_counts, aliases
         ),
         encoding="utf-8",
     )

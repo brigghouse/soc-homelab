@@ -39,10 +39,15 @@ The score is capped at 10. Output calls the mapped band `triage_priority`, never
 
 The parser only suggests sequences for review. It does not establish compromise or authorize account containment. It does not fill in evidence for/against or set an analyst disposition; the analyst must verify the cited event IDs and document those judgments in the case ticket.
 
+## Privacy-minimized sharing
+
+Add `--redact-identities` when creating a report intended for review or sharing outside the analyst's restricted workspace. Actor, source IP, and target values are replaced with random pseudonyms that remain consistent within that run. Free-text `detail` is omitted because normalized free text can contain identifiers the tool cannot reliably detect. Source event IDs remain visible for pivots into the separately preserved export. The random redaction key is not saved, so a later run creates different aliases and cannot be joined to the earlier report by those aliases. Review source IDs, source names, timestamps, and other context before publication; redaction reduces exposure but does not prove anonymity. Preserve raw exports only under the applicable access and retention controls.
+
 ## Limitations and next work
 
 - The input is normalized JSONL; there is no vendor-export adapter yet.
 - A shared address, duplicate event, missing event, or actor normalization error can change the output.
 - The heuristic is not calibrated against an operational population and must not be presented as model accuracy.
 - Add parser/rule tests and fixture-based true/near-miss coverage before describing this as validated detection logic.
+- Use the report-local pseudonymization option for shareable cases, then review remaining source identifiers.
 - Add export adapters only after agreeing on a stable schema and preserving source provenance.
