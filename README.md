@@ -2,11 +2,11 @@
 
 A small, fully virtualised Security Operations Centre lab: a Windows Active Directory domain sends Sysmon and Windows Security telemetry to a Wazuh SIEM. I generate attacker-like activity, build detections mapped to **MITRE ATT&CK**, triage the alerts and write incident reports.
 
-> Status: in progress. The Sigma rules are validated in CI. On 2026-12-04, WAZUH01 reached the Ubuntu login prompt and its forwarded HTTPS endpoint served the Wazuh login page (Wazuh 4.14.9 / OpenSearch Dashboards 2.19.6). This confirms the dashboard frontend responds, not manager/indexer health, agent connectivity, or alert ingestion. DC01 and WS01 remain off; no lab-observed incidents exist.
+> Status: in progress. On 2026-12-04, WAZUH01 manager, indexer, dashboard and Filebeat were confirmed active after recovery from a stale manager lock. A synthetic SSH event matched built-in Wazuh rule 5710 in `wazuh-logtest`; this proves a rule-engine match, not agent telemetry or a persisted alert. Registered DC01 and WS01 agents remain disconnected, so end-to-end Windows ingestion and lab-observed incidents are still pending.
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
 for evidence boundaries and current milestones. The [junior SOC evidence matrix](docs/junior-soc-evidence-matrix.md) compares role expectations with portfolio evidence and ranks the next proof gaps.
-The [latest Wazuh dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records the current frontend status and its limits.
+The [latest Wazuh manager and rule-test evidence](docs/evidence/wazuh-manager-logtest-2026-12-04.md) records service health, agent status, and the sandboxed rule match. The [dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records frontend status.
 
 ## Why this lab
 
