@@ -4,8 +4,10 @@ A small, fully virtualised Security Operations Centre lab: a Windows Active Dire
 
 > Status: in progress. The Sigma rules are validated in CI. A local inventory on 2026-12-04
 > found VirtualBox definitions for DC01, WS01 and WAZUH01 plus the isolated LabNet network; all
-> three VMs were powered off. Guest boot, domain health, agent connectivity and alert ingestion
-> remain unconfirmed. This repository contains no lab-observed incident reports yet.
+> three VMs were powered off. A later host-side WAZUH01 start accepted TCP on the local dashboard
+> port, but HTTPS timed out/reset; manager health and guest services remain unconfirmed. DC01/WS01
+> remain off, agent connectivity and alert ingestion are unconfirmed, and the repository contains
+> no lab-observed incident reports yet.
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
 for evidence boundaries and current milestones.
@@ -57,7 +59,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
 
-Host-side inventories are in [`docs/evidence/`](docs/evidence). The [`WAZUH01 first-boot note`](docs/evidence/wazuh-first-boot-2026-12-04.md) records that Ubuntu reached its login prompt, while the dashboard and agent/event path remain unconfirmed.
+Host-side inventories are in [`docs/evidence/`](docs/evidence). The [`WAZUH01 first-boot note`](docs/evidence/wazuh-first-boot-2026-12-04.md) records that Ubuntu reached its login prompt; the [`dashboard recheck`](docs/evidence/wazuh-dashboard-recheck-2026-12-04.md) records the failed HTTPS response while preserving the distinction between an open TCP port and a healthy SIEM.
 
 ## Detections
 
