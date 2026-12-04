@@ -2,6 +2,8 @@
 
 One file per investigation, named `INC-001-<short-name>.md`, written from **real alerts generated in this lab** with [`TEMPLATE.md`](TEMPLATE.md). Screenshots go in `img/`.
 
+The template follows the queue and handover contract in [`docs/06-shift-operations.md`](../docs/06-shift-operations.md). `incidents/exercises/` contains tabletop cards for practice; those cards are not incident reports and must not be listed below as lab-observed cases.
+
 | ID | Title | ATT&CK | Verdict |
 |---|---|---|---|
 | — | *(first report pending)* | | |
