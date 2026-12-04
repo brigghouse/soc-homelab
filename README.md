@@ -52,6 +52,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
 | [`incidents/`](incidents) | Report template; reports will be written from this lab's alerts once it is running |
+| [`docs/06-shift-operations.md`](docs/06-shift-operations.md) | Analyst queue, prioritisation, case decisions and shift handover; the included exercise pack is explicitly tabletop/synthetic |
 | [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
@@ -74,6 +75,10 @@ failed logon so 100101 can count them.
 | 100130 | Registry Run key persistence | T1547.001 Run Keys | 10 |
 
 How each rule works and how I tested it: [docs/03-detections.md](docs/03-detections.md)
+
+## Queue and shift handover
+
+The [analyst workflow](docs/06-shift-operations.md) defines queue fields, exercise priorities, disposition language and minimum handover information. A five-alert tabletop pack is under [`incidents/exercises/`](incidents/exercises); it is not Wazuh telemetry or a lab-observed incident. The first lab-observed queue remains gated on confirming Wazuh ingestion.
 
 ### Portable detections (Sigma)
 
