@@ -6,7 +6,7 @@ A small, fully virtualised Security Operations Centre lab: a Windows Active Dire
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
 for evidence boundaries and current milestones. The [junior SOC evidence matrix](docs/junior-soc-evidence-matrix.md) compares role expectations with portfolio evidence and ranks the next proof gaps.
-The [Wazuh evidence note](docs/evidence/wazuh-manager-logtest-2026-12-04.md) records service health and observed rule matches; the [dashboard API access repair](docs/evidence/wazuh-api-access-restored-2026-12-04.md) records authenticated API verification. The redacted analyst cases are [LAB-OBS-001](incidents/lab-observed/LAB-OBS-001-encoded-powershell.md) and [LAB-OBS-002](incidents/lab-observed/LAB-OBS-002-temporary-account.md). The [dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records frontend status.
+The [Wazuh evidence note](docs/evidence/wazuh-manager-logtest-2026-12-04.md) records service health and observed rule matches; the [dashboard API access repair](docs/evidence/wazuh-api-access-restored-2026-12-04.md) records authenticated API verification. The redacted analyst cases are [LAB-OBS-001](incidents/lab-observed/LAB-OBS-001-encoded-powershell.md) and [LAB-OBS-002](incidents/lab-observed/LAB-OBS-002-temporary-account.md). The [dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records frontend status. The [latest host access recheck](docs/evidence/wazuh-console-access-recheck-2026-12-04.md) records the current VM states and the unresolved Guest Control/console limitation.
 
 ## Why this lab
 
@@ -49,7 +49,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`configs/wazuh/`](configs/wazuh) | Agent log collection and **custom detection rules** (`local_rules.xml`) |
 | [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
-| [`incidents/`](incidents) | Report template; reports will be written from this lab's alerts once it is running |
+| [`incidents/`](incidents) | Report template, two redacted Wazuh lab-observed cases, and clearly labelled tabletop exercises |
 | [`docs/06-shift-operations.md`](docs/06-shift-operations.md) | Analyst queue, prioritisation, case decisions and shift handover; the included exercise pack is explicitly tabletop/synthetic |
 | [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
 | [`tools/wazuh-evidence-bundler/`](tools/wazuh-evidence-bundler) | Privacy-minimized case stub from a local Wazuh JSONL export, with source-line references and an input fingerprint |
@@ -77,7 +77,7 @@ How each rule works and how I tested it: [docs/03-detections.md](docs/03-detecti
 
 ## Queue and shift handover
 
-The [analyst workflow](docs/06-shift-operations.md) defines queue fields, exercise priorities, disposition language and minimum handover information. Two tabletop packs are under [`incidents/exercises/`](incidents/exercises); they include AD/Sysmon queue triage and hybrid-identity correlation with acknowledged handover. They are not Wazuh telemetry or lab-observed incidents. The first lab-observed queue remains gated on confirming Wazuh ingestion.
+The [analyst workflow](docs/06-shift-operations.md) defines queue fields, exercise priorities, disposition language and minimum handover information. Two tabletop packs are under [`incidents/exercises/`](incidents/exercises); they include AD/Sysmon queue triage and hybrid-identity correlation with acknowledged handover. They are not Wazuh telemetry or lab-observed incidents. Two separate Wazuh lab-observed cases are published; broader queue-level review on an observed export remains open.
 
 ### Portable detections (Sigma)
 
@@ -100,15 +100,14 @@ The offline [case correlator](docs/05-hybrid-identity-case-correlator.md) turns 
 
 Everything here runs **only inside this isolated lab**. The simulations are benign (they run `whoami`, create and delete a test user, etc.) and each one has a cleanup step. Never point them at a network you don't own.
 
-## Progress
+## Progress (2026-12-04)
 
-- [ ] Network + 3 VMs built
-- [ ] AD domain `lab.local` with users and groups
-- [ ] Sysmon + Wazuh agent on DC01 and WS01
-- [ ] Custom rules loaded and tested with `wazuh-logtest`
-- [ ] All simulations trigger an alert
-- [ ] 3+ incident reports written
-- [ ] Architecture diagram + 3-minute video walkthrough
+- **Implemented:** isolated LabNet and three VM definitions; AD, Sysmon/Wazuh setup scripts; 13 Sigma detections and portable query conversions; custom Wazuh rules; evidence bundler and queue reviewer.
+- **Lab-observed:** WAZUH01 manager/API and dashboard recovery; DC01 agent 001 generated two redacted, source-linked cases (encoded PowerShell and temporary account lifecycle). The tested normal PowerShell near-miss did not match rule 100120 in one small sample.
+- **Open:** WS01 remains offline; the latest host-side Guest Control attempt did not start and its VM console stayed black; no third observed case or observed-export queue review yet. One near-miss is not a quality-rate estimate.
+- **Not claimed:** production SOC telemetry, Azure Sentinel deployment, or a measured candidate percentile.
+- [x] Architecture diagram (present in this README and `docs/01-architecture.md`)
+- [ ] Record a 3-minute video walkthrough
 
 ## Skills demonstrated
 
