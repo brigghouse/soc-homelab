@@ -2,15 +2,11 @@
 
 A small, fully virtualised Security Operations Centre lab: a Windows Active Directory domain sends Sysmon and Windows Security telemetry to a Wazuh SIEM. I generate attacker-like activity, build detections mapped to **MITRE ATT&CK**, triage the alerts and write incident reports.
 
-> Status: in progress. The Sigma rules are validated in CI. A local inventory on 2026-12-04
-> found VirtualBox definitions for DC01, WS01 and WAZUH01 plus the isolated LabNet network; all
-> three VMs were powered off. Two later headless starts confirmed Ubuntu reaches its login prompt;
-> five HTTPS probes still timed out or reset, although the host TCP port accepted a connection on
-> one attempt. Manager/dashboard health and guest services remain unconfirmed. DC01/WS01 remain
-> off, agent connectivity and alert ingestion are unconfirmed, and no lab-observed incidents exist.
+> Status: in progress. The Sigma rules are validated in CI. On 2026-12-04, WAZUH01 reached the Ubuntu login prompt and its forwarded HTTPS endpoint served the Wazuh login page (Wazuh 4.14.9 / OpenSearch Dashboards 2.19.6). This confirms the dashboard frontend responds, not manager/indexer health, agent connectivity, or alert ingestion. DC01 and WS01 remain off; no lab-observed incidents exist.
 
 This is one of six connected SOC portfolio tracks. See the [portfolio roadmap](docs/portfolio-roadmap.md)
-for evidence boundaries and current milestones. The [junior SOC evidence matrix](docs/junior-soc-evidence-matrix.md)`ncompares role expectations with portfolio evidence and ranks the next proof gaps.
+for evidence boundaries and current milestones. The [junior SOC evidence matrix](docs/junior-soc-evidence-matrix.md) compares role expectations with portfolio evidence and ranks the next proof gaps.
+The [latest Wazuh dashboard check](docs/evidence/wazuh-dashboard-online-2026-12-04.md) records the current frontend status and its limits.
 
 ## Why this lab
 
