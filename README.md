@@ -43,6 +43,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | Path | What it is |
 |---|---|
 | [`scripts/host/`](scripts/host) | Creates the VirtualBox NAT network from the host |
+| [`scripts/host/Get-SocLabStatus.ps1`](scripts/host/Get-SocLabStatus.ps1) | Read-only host inventory for the three lab VMs and `LabNet` |
 | [`scripts/dc/`](scripts/dc) | Promotes DC01, creates OUs/users/groups, enables advanced auditing |
 | [`scripts/client/`](scripts/client) | Joins WS01 to the domain |
 | [`scripts/common/`](scripts/common) | Installs Sysmon and the Wazuh agent, enables PowerShell logging |
@@ -54,6 +55,8 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
+
+The latest host-side inventory is [`docs/evidence/host-inventory-2026-12-04.md`](docs/evidence/host-inventory-2026-12-04.md). It records VirtualBox metadata only; it does not claim guest health or observed alerts.
 
 ## Detections
 
