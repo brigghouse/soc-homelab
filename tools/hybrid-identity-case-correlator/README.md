@@ -12,4 +12,6 @@ python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-
 
 This creates `case-out/case.json` and `case-out/case.md`. The output records `evidence_class: synthetic`; the classification is operator-supplied and the tool cannot independently verify it. If the flag is omitted, output says `unspecified`. The fixture is synthetic. See [the full design and analyst workflow](../../docs/05-hybrid-identity-case-correlator.md).
 
-The score maps to a `triage_priority` for analyst review; it is not an incident disposition or compromise verdict.
+The score maps to a `triage_priority` for analyst review; it is not an incident disposition or compromise verdict. Output also records the SHA-256 of the exact normalized input file, event counts by source, and configured coverage warnings such as missing sign-in IP/risk fields or duplicate event IDs. The Markdown report separates these checks from analyst evidence and leaves `analyst_disposition` as `not_recorded`.
+
+The input hash identifies the normalized file used for this run; it does not authenticate the provider export or prove chain of custody. Coverage warnings describe this input only. Missing events or fields are unknown, not evidence that the activity was benign.

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -144,15 +145,51 @@ def triage_priority(score: int) -> str:
     return "Informational"
 
 
-def render_markdown(events: list[Event], signals: list[Signal], score: int, evidence_class: str) -> str:
+def assess_data_quality(events: list[Event]) -> list[str]:
+    """Report coverage limits without interpreting missing telemetry as benign."""
+    findings: list[str] = []
+    event_ids = Counter(event.event_id for event in events)
+    duplicates = sorted(event_id for event_id, count in event_ids.items() if count > 1)
+    if duplicates:
+        findings.append(
+            "Duplicate event_id values found: " + ", ".join(duplicates)
+            + ". Preserve every row and verify source identity before relying on signal counts."
+        )
+    if any(event.kind in {"mfa_denied", "signin_success"} and not event.source_ip for event in events):
+        findings.append(
+            "One or more sign-in events have no source_ip; same-address MFA sequence coverage is incomplete."
+        )
+    if any(event.kind == "signin_success" and not event.risk for event in events):
+        findings.append(
+            "One or more successful sign-ins have no risk value; risk-marked sign-in coverage is incomplete."
+        )
+    if not any(event.kind in SENSITIVE_ACTIONS for event in events):
+        findings.append(
+            "No role, credential, or authentication-method change is present in the supplied window; this does not prove none occurred."
+        )
+    return findings
+
+
+def render_markdown(
+    events: list[Event],
+    signals: list[Signal],
+    score: int,
+    evidence_class: str,
+    quality_findings: list[str],
+    input_sha256: str,
+    source_counts: Counter[str],
+) -> str:
     priority = triage_priority(score)
     lines = [
         "# Hybrid identity investigation",
         "",
         f"**Evidence class:** {evidence_class} (operator-supplied; not independently verified)",
         f"**Triage priority:** {priority} — analyst review required",
+        "**Analyst disposition:** not recorded by this tool",
         f"**Risk score:** {score}/10 (heuristic, not a probability)",
         f"**Events reviewed:** {len(events)}",
+        f"**Normalized input SHA-256:** `{input_sha256}`",
+        f"**Events by source:** {', '.join(f'{source}: {count}' for source, count in sorted(source_counts.items())) or 'none'}",
         "",
         "> This report is a triage aid. It does not prove account compromise or authorize containment.",
         "",
@@ -171,6 +208,29 @@ def render_markdown(events: list[Event], signals: list[Signal], score: int, evid
                     "",
                 ]
             )
+    lines.extend(["## Evidence boundaries", ""])
+    if signals:
+        lines.extend(
+            [
+                "The listed event IDs are evidence that the normalized input contains the stated sequence. Validate them against the preserved source export before deciding what happened.",
+                "",
+                "Context to check (leads only; not evidence that the activity was benign): approved MFA retry or VPN/shared egress for HYB-ID-001; an approved PIM/admin change, change ticket, actor authorization, and target role for HYB-ID-002.",
+                "",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                "No configured sequence matched. This tool does not generate evidence that an event was benign.",
+                "",
+            ]
+        )
+    lines.extend(["## Data quality and coverage", ""])
+    if quality_findings:
+        lines.extend(f"- {finding}" for finding in quality_findings)
+    else:
+        lines.append("- No configured data-quality warning was triggered; source completeness and authenticity remain unverified.")
+    lines.append("")
     lines.extend(["## Timeline", "", "| UTC | Source | Event | Actor | IP | Target | Evidence SHA-256 |", "|---|---|---|---|---|---|---|"])
     for event in events:
         row = event.public()
@@ -216,6 +276,9 @@ def main() -> int:
         parser.error(str(exc))
 
     signals, score = detect(events)
+    quality_findings = assess_data_quality(events)
+    input_sha256 = hashlib.sha256(args.events.read_bytes()).hexdigest()
+    source_counts = Counter(event.source for event in events)
     args.out.mkdir(parents=True, exist_ok=True)
     case = {
         "schema_version": "1.0",
@@ -223,14 +286,21 @@ def main() -> int:
         "evidence_class": args.evidence_class,
         "evidence_class_source": "operator-supplied; not independently verified",
         "triage_priority": triage_priority(score),
+        "analyst_disposition": "not_recorded",
         "score": score,
+        "input_sha256": input_sha256,
+        "event_counts_by_source": dict(sorted(source_counts.items())),
+        "data_quality_findings": quality_findings,
         "signals": [asdict(signal) for signal in signals],
         "events": [event.public() for event in events],
         "disclaimer": "Heuristic output for analyst review; not a verdict and not an automated response.",
     }
     (args.out / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (args.out / "case.md").write_text(
-        render_markdown(events, signals, score, args.evidence_class), encoding="utf-8"
+        render_markdown(
+            events, signals, score, args.evidence_class, quality_findings, input_sha256, source_counts
+        ),
+        encoding="utf-8",
     )
     print(f"Wrote {args.out / 'case.json'} and {args.out / 'case.md'} ({len(events)} events, score {score}/10).")
     return 0

@@ -14,7 +14,7 @@ Requires Python 3.10 or later and no third-party packages:
 python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-identity.jsonl --evidence-class synthetic --out case-out
 ```
 
-The command creates `case-out/case.json` and `case-out/case.md`. Both record the operator-supplied evidence class; the tool does not verify the claim. If omitted, the value is `unspecified`. Do not commit real tenant exports or personal data.
+The command creates `case-out/case.json` and `case-out/case.md`. Both record the operator-supplied evidence class; the tool does not verify the claim. If omitted, the value is `unspecified`. Output records the SHA-256 of the exact normalized input file, event counts by source, and configured data-quality warnings. The Markdown report leaves analyst disposition unrecorded and keeps data-quality warnings separate from evidence. Do not commit real tenant exports or personal data.
 
 ## Input contract
 
@@ -27,7 +27,7 @@ Each non-empty JSONL line requires `timestamp` (ISO 8601 with timezone), `source
 | HYB-ID-001 | MFA denial followed by successful sign-in for the same actor and source IP | 30 min | 4 |
 | HYB-ID-002 | Medium/high-risk successful sign-in followed by a role, credential, or auth-method change by the same actor | 60 min | 6 |
 
-The score is capped at 10. Output calls the mapped band `triage_priority`, never a verdict or disposition: High at 8+, Medium at 4–7, and Informational below 4. This is an uncalibrated review heuristic. Events are grouped by normalized actor and sorted by UTC time; event IDs are included in each signal so an analyst can pivot to source records. A SHA-256 fingerprint covers each canonical normalized JSON row. It detects changes to that row; it does not establish source authenticity or chain of custody.
+The score is capped at 10. Output calls the mapped band `triage_priority`, never a verdict or disposition: High at 8+, Medium at 4–7, and Informational below 4. This is an uncalibrated review heuristic. Events are grouped by normalized actor and sorted by UTC time; event IDs are included in each signal so an analyst can pivot to source records. A SHA-256 fingerprint covers each canonical normalized JSON row, and another fingerprint covers the exact input file. They detect changes to normalized data; they do not establish source authenticity or chain of custody. Duplicate event IDs, missing source IPs, missing sign-in risk values, or no sensitive identity-change event in the supplied window produce coverage warnings. A missing field or absent event is unknown, not evidence of benign activity.
 
 ## Analyst workflow
 
@@ -37,7 +37,7 @@ The score is capped at 10. Output calls the mapped band `triage_priority`, never
 4. Check legitimate MFA retries, IP sharing, admin change tickets, clock skew, and missing telemetry.
 5. Record the analyst's own verdict, evidence for and against, and next action in the incident ticket.
 
-The parser only suggests sequences for review. It does not establish compromise or authorize account containment.
+The parser only suggests sequences for review. It does not establish compromise or authorize account containment. It does not fill in evidence for/against or set an analyst disposition; the analyst must verify the cited event IDs and document those judgments in the case ticket.
 
 ## Limitations and next work
 
