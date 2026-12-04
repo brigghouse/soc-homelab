@@ -90,7 +90,7 @@ The same ideas, plus credential-access coverage (Kerberoasting, DCSync, LSASS ac
 
 ## Hybrid identity case correlator
 
-The offline [case correlator](docs/05-hybrid-identity-case-correlator.md) turns normalized sign-in and identity-audit events into evidence-linked JSON and Markdown. Its sample input is synthetic and its score is a heuristic for analyst review, not a probability or compromise verdict. It has no tenant or SIEM connection and takes no response actions.
+The offline [case correlator](docs/05-hybrid-identity-case-correlator.md) turns normalized sign-in and identity-audit events into evidence-linked JSON and Markdown. It records an explicit, operator-supplied evidence class (default `unspecified`); this is not independently verified. Its sample input is synthetic and its score is a heuristic, not a probability or compromise verdict. It has no tenant or SIEM connection and takes no response actions.
 
 ## Quick start
 

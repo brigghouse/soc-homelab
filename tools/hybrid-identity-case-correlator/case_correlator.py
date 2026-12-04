@@ -136,7 +136,7 @@ def detect(events: list[Event]) -> tuple[list[Signal], int]:
     return signals, score
 
 
-def render_markdown(events: list[Event], signals: list[Signal], score: int) -> str:
+def render_markdown(events: list[Event], signals: list[Signal], score: int, evidence_class: str) -> str:
     if score >= 8:
         priority = "High"
     elif score >= 4:
@@ -146,6 +146,7 @@ def render_markdown(events: list[Event], signals: list[Signal], score: int) -> s
     lines = [
         "# Hybrid identity investigation",
         "",
+        f"**Evidence class:** {evidence_class} (operator-supplied; not independently verified)",
         f"**Disposition:** {priority} — analyst review required",
         f"**Risk score:** {score}/10 (heuristic, not a probability)",
         f"**Events reviewed:** {len(events)}",
@@ -198,6 +199,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("events", type=Path, help="offline normalized JSONL event export")
     parser.add_argument("--out", type=Path, default=Path("case-out"), help="output directory")
+    parser.add_argument(
+        "--evidence-class",
+        choices=("synthetic", "lab-observed", "public-benchmark", "production", "unspecified"),
+        default="unspecified",
+        help="operator-supplied origin classification; the tool cannot verify it",
+    )
     args = parser.parse_args()
 
     try:
@@ -210,13 +217,17 @@ def main() -> int:
     case = {
         "schema_version": "1.0",
         "mode": "offline-triage",
+        "evidence_class": args.evidence_class,
+        "evidence_class_source": "operator-supplied; not independently verified",
         "score": score,
         "signals": [asdict(signal) for signal in signals],
         "events": [event.public() for event in events],
         "disclaimer": "Heuristic output for analyst review; not a verdict and not an automated response.",
     }
     (args.out / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (args.out / "case.md").write_text(render_markdown(events, signals, score), encoding="utf-8")
+    (args.out / "case.md").write_text(
+        render_markdown(events, signals, score, args.evidence_class), encoding="utf-8"
+    )
     print(f"Wrote {args.out / 'case.json'} and {args.out / 'case.md'} ({len(events)} events, score {score}/10).")
     return 0
 

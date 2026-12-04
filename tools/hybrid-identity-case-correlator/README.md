@@ -7,7 +7,7 @@ Offline Python MVP that correlates normalized sign-in and identity audit events 
 From the repository root, with Python 3.10 or later:
 
 ```console
-python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-identity.jsonl --out case-out
+python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-identity.jsonl --evidence-class synthetic --out case-out
 ```
 
-This creates `case-out/case.json` and `case-out/case.md`. The fixture is synthetic. See [the full design and analyst workflow](../../docs/05-hybrid-identity-case-correlator.md).
+This creates `case-out/case.json` and `case-out/case.md`. The output records `evidence_class: synthetic`; the classification is operator-supplied and the tool cannot independently verify it. If the flag is omitted, output says `unspecified`. The fixture is synthetic. See [the full design and analyst workflow](../../docs/05-hybrid-identity-case-correlator.md).

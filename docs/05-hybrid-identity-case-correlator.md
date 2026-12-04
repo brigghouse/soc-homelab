@@ -11,10 +11,10 @@ It is a portfolio demonstration and triage aid. The sample data is synthetic; th
 Requires Python 3.10 or later and no third-party packages:
 
 ```console
-python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-identity.jsonl --out case-out
+python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-identity.jsonl --evidence-class synthetic --out case-out
 ```
 
-The command creates `case-out/case.json` and `case-out/case.md`. Do not commit real tenant exports or personal data.
+The command creates `case-out/case.json` and `case-out/case.md`. Both record the operator-supplied evidence class; the tool does not verify the claim. If omitted, the value is `unspecified`. Do not commit real tenant exports or personal data.
 
 ## Input contract
 
