@@ -11,3 +11,5 @@ python tools/hybrid-identity-case-correlator/case_correlator.py examples/hybrid-
 ```
 
 This creates `case-out/case.json` and `case-out/case.md`. The output records `evidence_class: synthetic`; the classification is operator-supplied and the tool cannot independently verify it. If the flag is omitted, output says `unspecified`. The fixture is synthetic. See [the full design and analyst workflow](../../docs/05-hybrid-identity-case-correlator.md).
+
+The score maps to a `triage_priority` for analyst review; it is not an incident disposition or compromise verdict.

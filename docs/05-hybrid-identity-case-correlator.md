@@ -27,7 +27,7 @@ Each non-empty JSONL line requires `timestamp` (ISO 8601 with timezone), `source
 | HYB-ID-001 | MFA denial followed by successful sign-in for the same actor and source IP | 30 min | 4 |
 | HYB-ID-002 | Medium/high-risk successful sign-in followed by a role, credential, or auth-method change by the same actor | 60 min | 6 |
 
-The score is capped at 10. Events are grouped by normalized actor and sorted by UTC time; event IDs are included in each signal so an analyst can pivot to source records. A SHA-256 fingerprint covers each canonical normalized JSON row. It detects changes to that row; it does not establish source authenticity or chain of custody.
+The score is capped at 10. Output calls the mapped band `triage_priority`, never a verdict or disposition: High at 8+, Medium at 4–7, and Informational below 4. This is an uncalibrated review heuristic. Events are grouped by normalized actor and sorted by UTC time; event IDs are included in each signal so an analyst can pivot to source records. A SHA-256 fingerprint covers each canonical normalized JSON row. It detects changes to that row; it does not establish source authenticity or chain of custody.
 
 ## Analyst workflow
 

@@ -136,18 +136,21 @@ def detect(events: list[Event]) -> tuple[list[Signal], int]:
     return signals, score
 
 
-def render_markdown(events: list[Event], signals: list[Signal], score: int, evidence_class: str) -> str:
+def triage_priority(score: int) -> str:
     if score >= 8:
-        priority = "High"
-    elif score >= 4:
-        priority = "Medium"
-    else:
-        priority = "No correlated incident"
+        return "High"
+    if score >= 4:
+        return "Medium"
+    return "Informational"
+
+
+def render_markdown(events: list[Event], signals: list[Signal], score: int, evidence_class: str) -> str:
+    priority = triage_priority(score)
     lines = [
         "# Hybrid identity investigation",
         "",
         f"**Evidence class:** {evidence_class} (operator-supplied; not independently verified)",
-        f"**Disposition:** {priority} — analyst review required",
+        f"**Triage priority:** {priority} — analyst review required",
         f"**Risk score:** {score}/10 (heuristic, not a probability)",
         f"**Events reviewed:** {len(events)}",
         "",
@@ -219,6 +222,7 @@ def main() -> int:
         "mode": "offline-triage",
         "evidence_class": args.evidence_class,
         "evidence_class_source": "operator-supplied; not independently verified",
+        "triage_priority": triage_priority(score),
         "score": score,
         "signals": [asdict(signal) for signal in signals],
         "events": [event.public() for event in events],
