@@ -65,3 +65,7 @@ Use [`incidents/exercises/shift-001-queue.csv`](../incidents/exercises/shift-001
 - [ ] Analyst decision supported by evidence for and against.
 - [ ] Handover preserves unresolved work and a clear next action.
 - [ ] Cleanup documented and artifacts checked for secrets or personal data.
+
+## Queue hygiene helper
+
+Run [`tools/shift-queue-review`](../tools/shift-queue-review/) against an exercise or analyst queue to check required fields, duplicate IDs, allowed disposition labels and handover notes. The helper flags guidance text that has not become a recorded analyst disposition. On exercise-tagged queues it explicitly warns against inferring operational SLAs, MTTA, MTTR or analyst performance. It does not validate SIEM source events or replace analyst review.
