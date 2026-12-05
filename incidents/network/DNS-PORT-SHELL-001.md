@@ -55,9 +55,14 @@ Run the dependency-free packet summary:
 
 ```powershell
 python tools/pcap-dns-triage/inspect_pcap.py path\to\dns-remoteshell.pcap
+python tools/pcap-dns-triage/inspect_pcap.py path\to\dns-remoteshell.pcap --format json
 ```
 
-The parser only supports classic PCAP with Ethernet and IPv4, and does not perform TCP stream reassembly. For full protocol decoding and independent frame verification, open the capture in Wireshark and inspect frames 2, 4, 7–10, 18, 22, 25, 28, 32, and 35.
+The JSON mode omits packet payload text by default and records payload length/hash instead. Add
+`--include-payload` only when a local analyst needs printable per-packet previews. The parser only
+supports classic PCAP with Ethernet and IPv4, and does not perform TCP stream reassembly. For full
+protocol decoding and independent frame verification, open the capture in Wireshark and inspect frames
+2, 4, 7–10, 18, 22, 25, 28, 32, and 35.
 
 ## Source and limitations
 

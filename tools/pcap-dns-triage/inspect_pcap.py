@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import socket
 import struct
 from datetime import datetime, timezone
@@ -77,14 +78,16 @@ def printable(data: bytes, limit: int = 240) -> str:
     return text + (" …[truncated]" if len(data) > limit else "")
 
 
-def inspect(path: Path) -> int:
+def inspect(path: Path, output_format: str = "text", include_payload: bool = False) -> int:
     data = path.read_bytes()
     if len(data) < 24 or data[:4] not in MAGIC:
         raise ValueError("not a supported classic PCAP file")
     endian, resolution = MAGIC[data[:4]]
     major, minor, _zone, _sigfigs, snaplen, linktype = struct.unpack(endian + "HHIIII", data[4:24])
     digest = hashlib.sha256(data).hexdigest()
-    print(f"pcap_version={major}.{minor} snaplen={snaplen} linktype={linktype} bytes={len(data)} sha256={digest}")
+    events: list[dict] = []
+    if output_format == "text":
+        print(f"pcap_version={major}.{minor} snaplen={snaplen} linktype={linktype} bytes={len(data)} sha256={digest}")
     if linktype != 1:
         raise ValueError(f"only Ethernet linktype 1 is supported (capture uses {linktype})")
 
@@ -128,13 +131,43 @@ def inspect(path: Path) -> int:
                 try:
                     _txid, flags = struct.unpack("!HH", payload[:4])
                     questions = dns_questions(payload)
-                    print(
-                        f"frame={frame} utc={timestamp} udp {source}:{source_port}->{destination}:{destination_port} "
-                        f"dns_qr={(flags >> 15) & 1} questions={questions} captured={caplen} wire={wirelen}"
-                    )
+                    if output_format == "text":
+                        print(
+                            f"frame={frame} utc={timestamp} udp {source}:{source_port}->{destination}:{destination_port} "
+                            f"dns_qr={(flags >> 15) & 1} questions={questions} captured={caplen} wire={wirelen}"
+                        )
+                    else:
+                        events.append({
+                            "frame": frame,
+                            "utc": timestamp,
+                            "protocol": "udp",
+                            "source": {"ip": source, "port": source_port},
+                            "destination": {"ip": destination, "port": destination_port},
+                            "dns": {
+                                "qr": (flags >> 15) & 1,
+                                "questions": [
+                                    {"name": name, "type": qtype, "class": qclass}
+                                    for name, qtype, qclass in questions
+                                ],
+                            },
+                            "captured_bytes": caplen,
+                            "wire_bytes": wirelen,
+                        })
                 except (ValueError, struct.error) as exc:
                     malformed_dns += 1
-                    print(f"frame={frame} utc={timestamp} udp {source}:{source_port}->{destination}:{destination_port} dns_parse_error={exc}")
+                    if output_format == "text":
+                        print(f"frame={frame} utc={timestamp} udp {source}:{source_port}->{destination}:{destination_port} dns_parse_error={exc}")
+                    else:
+                        events.append({
+                            "frame": frame,
+                            "utc": timestamp,
+                            "protocol": "udp",
+                            "source": {"ip": source, "port": source_port},
+                            "destination": {"ip": destination, "port": destination_port},
+                            "dns_parse_error": str(exc),
+                            "captured_bytes": caplen,
+                            "wire_bytes": wirelen,
+                        })
 
         elif protocol == 6 and len(transport) >= 20:
             source_port, destination_port = struct.unpack("!HH", transport[:4])
@@ -144,22 +177,63 @@ def inspect(path: Path) -> int:
             if source_port == 53 or destination_port == 53:
                 tcp_53 += 1
                 payload = transport[tcp_header_length:]
-                if payload:
+                if output_format == "json":
+                    event = {
+                        "frame": frame,
+                        "utc": timestamp,
+                        "protocol": "tcp",
+                        "source": {"ip": source, "port": source_port},
+                        "destination": {"ip": destination, "port": destination_port},
+                        "payload_bytes": len(payload),
+                    }
+                    if payload:
+                        event["payload_sha256"] = hashlib.sha256(payload).hexdigest()
+                        if include_payload:
+                            event["payload_preview"] = printable(payload)
+                    events.append(event)
+                elif payload:
                     print(
                         f"frame={frame} utc={timestamp} tcp {source}:{source_port}->{destination}:{destination_port} "
                         f"payload={printable(payload)}"
                     )
 
-    print(f"summary frames={frame} udp_packets_touching_53={udp_dns} tcp_packets_touching_53={tcp_53} malformed_dns={malformed_dns}")
+    summary = {
+        "frames": frame,
+        "udp_packets_touching_53": udp_dns,
+        "tcp_packets_touching_53": tcp_53,
+        "malformed_dns": malformed_dns,
+    }
+    if output_format == "json":
+        print(json.dumps({
+            "schema_version": "1.0",
+            "input": {
+                "pcap_version": f"{major}.{minor}",
+                "snaplen": snaplen,
+                "linktype": linktype,
+                "bytes": len(data),
+                "sha256": digest,
+            },
+            "summary": summary,
+            "packets": events,
+        }, indent=2, ensure_ascii=False))
+    else:
+        print(
+            f"summary frames={frame} udp_packets_touching_53={udp_dns} "
+            f"tcp_packets_touching_53={tcp_53} malformed_dns={malformed_dns}"
+        )
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pcap", type=Path, help="path to a classic Ethernet/IPv4 PCAP file")
+    parser.add_argument("--format", choices=("text", "json"), default="text", help="output format (JSON omits payload text by default)")
+    parser.add_argument("--include-payload", action="store_true", help="include printable TCP/53 payload previews in JSON output")
     args = parser.parse_args()
+    if args.include_payload and args.format != "json":
+        parser.error("--include-payload requires --format json")
     try:
-        return inspect(args.pcap)
+        return inspect(args.pcap, args.format, args.include_payload)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
