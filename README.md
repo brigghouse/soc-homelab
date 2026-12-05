@@ -52,7 +52,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`docs/06-shift-operations.md`](docs/06-shift-operations.md) | Analyst queue, prioritisation, case decisions and shift handover; the included exercise pack is explicitly tabletop/synthetic |
 | [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
 | [`tools/wazuh-evidence-bundler/`](tools/wazuh-evidence-bundler) | Privacy-minimized case stub from a local Wazuh JSONL export, with source-line references and an input fingerprint |
-| [`tools/pcap-dns-triage/`](tools/pcap-dns-triage) | Dependency-free offline packet summary for DNS-over-UDP and suspicious interactive data on TCP/53 |
+| [`tools/pcap-dns-triage/`](tools/pcap-dns-triage) | Dependency-free offline packet summary for DNS-over-UDP and suspicious interactive data on TCP/53; text or versioned JSON output, with payload content omitted from JSON unless explicitly requested |
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
 
