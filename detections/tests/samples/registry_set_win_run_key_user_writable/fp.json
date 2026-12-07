@@ -10,5 +10,12 @@
     "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\SecurityHealth",
     "Details": "%windir%\\system32\\SecurityHealthSystray.exe",
     "Image": "C:\\Windows\\System32\\svchost.exe"
+  },
+  {
+    "EventType": "SetValue",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsDefender",
+    "Details": "\"%%ProgramFiles%%\\Windows Defender\\MSASCuiL.exe\"",
+    "Image": "C:\\Program Files\\Windows Defender\\MsMpEng.exe",
+    "_source": "OTRF same recording, Defender tray icon"
   }
 ]

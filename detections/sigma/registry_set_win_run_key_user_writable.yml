@@ -1,11 +1,12 @@
-title: Run Key Persistence to a User-Writable Path
+title: Run Key Persistence to a User-Writable Path or Script Interpreter
 id: ab44df1c-94f8-433f-ba51-6f220658bc9e
 status: test
-description: Detects a value written under a Run or RunOnce key that points to a user-writable folder (AppData, Temp, Public, ProgramData).
+description: Detects a value written under a Run or RunOnce key that points to a user-writable folder (AppData, Temp, Public, ProgramData) or starts a script interpreter, which covers fileless payloads kept in the registry.
 references:
     - https://attack.mitre.org/techniques/T1547/001/
 author: Ian Brighouse
 date: 2026-12-02
+modified: 2026-12-07
 tags:
     - attack.persistence
     - attack.t1547.001
@@ -23,9 +24,21 @@ detection:
             - '\Temp\'
             - '\Users\Public\'
             - '\ProgramData\'
+    # Added after the OTRF replay: Empire stores the payload in the registry
+    # and the Run value starts System32 PowerShell, so no folder above matched.
+    selection_interpreter:
+        Details|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe /c'
+            - 'cmd /c'
+            - 'mshta'
+            - 'wscript'
+            - 'cscript'
     filter_onedrive:
         Details|contains: '\Microsoft\OneDrive\OneDrive.exe'
-    condition: all of selection_* and not filter_onedrive
+    condition: selection_key and (selection_path or selection_interpreter) and not filter_onedrive
 falsepositives:
     - Per-user applications (Teams, Spotify, Discord) install themselves this way; maintain an allowlist
+    - Login scripts deployed by IT that start PowerShell from a Run key; allowlist them by value name and script path
 level: medium

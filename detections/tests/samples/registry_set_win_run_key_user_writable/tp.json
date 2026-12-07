@@ -4,5 +4,12 @@
     "TargetObject": "HKU\\S-1-5-21-1-2-3-1104\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
     "Details": "C:\\Users\\jdoe\\AppData\\Roaming\\upd.exe",
     "Image": "C:\\Windows\\System32\\reg.exe"
+  },
+  {
+    "EventType": "SetValue",
+    "TargetObject": "HKU\\S-1-5-21-1-2-3-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+    "Details": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -c \"$x=$((gp HKCU:Software\\Microsoft\\Windows\\CurrentVersion Debug).Debug);iex $x\"",
+    "Image": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "_source": "OTRF empire_persistence_registry_modification_run_keys_standard_user (payload shortened)"
   }
 ]
