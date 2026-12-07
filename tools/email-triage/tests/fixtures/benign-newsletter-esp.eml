@@ -1,0 +1,11 @@
+Return-Path: <bounces+123@em.sendgrid.net>
+Authentication-Results: mx.example.net; spf=pass smtp.mailfrom=em.sendgrid.net; dkim=pass header.d=shop.example.co.uk; dmarc=pass header.from=shop.example.co.uk
+From: Example Shop <news@shop.example.co.uk>
+To: reader@example.org
+Subject: Your December newsletter: new arrivals
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>New arrivals this week.</p>
+<a href="https://shop.example.co.uk/new">https://shop.example.co.uk/new</a>
+<a href="http://click.shop.example.co.uk/u/123">Unsubscribe</a></body></html>

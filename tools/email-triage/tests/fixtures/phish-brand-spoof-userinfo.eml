@@ -1,0 +1,9 @@
+Return-Path: <bounce@mailer-7731.example.net>
+Authentication-Results: mx.example.org; spf=softfail smtp.mailfrom=mailer-7731.example.net; dkim=none; dmarc=fail header.from=paypa1-support.example.net
+From: PayPal Service <service@paypa1-support.example.net>
+Reply-To: help@collect.example.org
+Subject: Your account is suspended - verify immediately
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><a href="https://www.paypal.com@198.51.100.7/login">https://www.paypal.com/signin</a></body></html>

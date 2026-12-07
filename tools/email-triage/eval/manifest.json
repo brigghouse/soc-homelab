@@ -1,0 +1,759 @@
+{
+ "source": "Phishing Pot (rf-peixoto/phishing_pot)",
+ "repository": "https://github.com/rf-peixoto/phishing_pot",
+ "commit": "78be141545ed9e56eefb857808ac78e83eb81b81",
+ "licence": "CC BY-NC 4.0; samples are fetched for evaluation and not stored in this repository",
+ "label": "every sample is phishing or malicious spam collected by honeypots; there are no benign samples",
+ "samples": [
+  {
+   "path": "email/sample-1000.eml",
+   "split": "dev",
+   "sha256": "69feb34529b2ea44d90d1b3592935c32e22e968f36829e5f322281641c69450a"
+  },
+  {
+   "path": "email/sample-1001.eml",
+   "split": "dev",
+   "sha256": "82e1ea37babd4406c587248fb1b03d721fa9e3fdae342f4c14a989f1a75ef7d7"
+  },
+  {
+   "path": "email/sample-1002.eml",
+   "split": "dev",
+   "sha256": "4470798c45fecfd872c0163254f81b68e2a113b7b6730f74be602757fd794e02"
+  },
+  {
+   "path": "email/sample-1003.eml",
+   "split": "dev",
+   "sha256": "70fa7773e06ff7c4974381dd76e50c5e0ad5fc28fa008db63f586d4e9f8734d9"
+  },
+  {
+   "path": "email/sample-1004.eml",
+   "split": "dev",
+   "sha256": "2e4f78c10d839f9734891e534078250832ef15dbb5338417639a2cd1635dc5b8"
+  },
+  {
+   "path": "email/sample-1005.eml",
+   "split": "dev",
+   "sha256": "69a8b583b58f22d287d2a8c43cbf87c2fc5faecaf74f68e8a13a02b2c6d192de"
+  },
+  {
+   "path": "email/sample-1006.eml",
+   "split": "dev",
+   "sha256": "05d58996ae48de5b0cc71780ca127efc6c59189eb264d1694b1854a794ab5180"
+  },
+  {
+   "path": "email/sample-1007.eml",
+   "split": "dev",
+   "sha256": "92bfca6c095b999094f5b2a3f6d2dd95695673db4dca09df4d775bed9641d52d"
+  },
+  {
+   "path": "email/sample-1008.eml",
+   "split": "dev",
+   "sha256": "52acd780a779d541f88bf37b1d75852b43339d727dab2816674438d0a235b94b"
+  },
+  {
+   "path": "email/sample-1009.eml",
+   "split": "dev",
+   "sha256": "05a45b9fabe0e0ff2f2dcff6992b68f1e93efa7c3d27371a46a8cb6ddea8f29b"
+  },
+  {
+   "path": "email/sample-1010.eml",
+   "split": "dev",
+   "sha256": "ddcf66257ce79e345d316acaf92427203684a3157c3fb11327826a5357cd7eb2"
+  },
+  {
+   "path": "email/sample-1011.eml",
+   "split": "dev",
+   "sha256": "c67052ac92743eed0499e71cb8f2cc186ad17a0473d302f5a666b29ac00f74d3"
+  },
+  {
+   "path": "email/sample-1012.eml",
+   "split": "dev",
+   "sha256": "6b010f1c6cdbd9f77e1fe976009fd363670858080d9477918be9afdb32ecfaf7"
+  },
+  {
+   "path": "email/sample-1013.eml",
+   "split": "dev",
+   "sha256": "ee53276198d49aa09412136fddccca0361702f0f071e615d1c1f675a580efad4"
+  },
+  {
+   "path": "email/sample-1014.eml",
+   "split": "dev",
+   "sha256": "db6540659810daceb5fc88cd05cc1aa15f02f172977c1495a5f237de2cdaf567"
+  },
+  {
+   "path": "email/sample-1015.eml",
+   "split": "dev",
+   "sha256": "84b725a8b362506416441cdb089c94f6c745ebdeb7ebeb8ef7ac86f1fc174273"
+  },
+  {
+   "path": "email/sample-1016.eml",
+   "split": "dev",
+   "sha256": "63a784485bc8942a30068359cf0cc61f006d90eb582f59319020ee9e3370fa43"
+  },
+  {
+   "path": "email/sample-1017.eml",
+   "split": "dev",
+   "sha256": "d3c94c611958e79010b511c3dc95f40ef5d9106e31e3958614ccaa99a1eede99"
+  },
+  {
+   "path": "email/sample-1018.eml",
+   "split": "dev",
+   "sha256": "4f4fba9552bc04f8ca95c6367eaf2f0f6aba1ef84f7d9c7f7f2097e6b3a0d45a"
+  },
+  {
+   "path": "email/sample-1019.eml",
+   "split": "dev",
+   "sha256": "149f55013a58ee81f62fe78fdd6fb68b5ae977c8bf204fba4e06fc3720595bfd"
+  },
+  {
+   "path": "email/sample-1020.eml",
+   "split": "dev",
+   "sha256": "0d06878f246597a29b7dbc30d396f25a41a35c0d463a5b908473748e78dac657"
+  },
+  {
+   "path": "email/sample-1021.eml",
+   "split": "dev",
+   "sha256": "80d2440aa9a19793c3b0286400e5d787f94aa6633cf63102f1a90216564c2b84"
+  },
+  {
+   "path": "email/sample-1022.eml",
+   "split": "dev",
+   "sha256": "b54fc46b9d770577dd534a763be0e0631e5e4f987a99a57468669f9a249fbf16"
+  },
+  {
+   "path": "email/sample-1023.eml",
+   "split": "dev",
+   "sha256": "b99ab582c48449957125adc8280fa9a8243e89ed2cc2b3a5c0f623cdec7282c6"
+  },
+  {
+   "path": "email/sample-1024.eml",
+   "split": "dev",
+   "sha256": "1c48d1114800b7a506d3f21ef313bebffd4640671566362d398094ef77258922"
+  },
+  {
+   "path": "email/sample-1025.eml",
+   "split": "dev",
+   "sha256": "a03b0e0146853c10d86488e5bf5775a3844b5006a8948251aabc5f9c55ee5cfc"
+  },
+  {
+   "path": "email/sample-1026.eml",
+   "split": "dev",
+   "sha256": "a0b9b9bbdf6f7d845ad62892be917512f74b454d11f4a41c7f1ce67c7350ff2a"
+  },
+  {
+   "path": "email/sample-1027.eml",
+   "split": "dev",
+   "sha256": "a24cf79ba951a707c87903a9dad4ab47b048bca0958afa194cc0d2c8dbd35347"
+  },
+  {
+   "path": "email/sample-1028.eml",
+   "split": "dev",
+   "sha256": "58dc477d1626cb22e3f79a0e38688e4ec2771f3994f6ab6774f2a6fc1be08498"
+  },
+  {
+   "path": "email/sample-1029.eml",
+   "split": "dev",
+   "sha256": "23eebb0183f2deae47fc28f55ae016c26e138de1f8525677bf253fd422938a62"
+  },
+  {
+   "path": "email/sample-1030.eml",
+   "split": "dev",
+   "sha256": "f483e539d06cd10f836f48bf61f1896bf485e44cbf6756ba5b83ecfa4310a88a"
+  },
+  {
+   "path": "email/sample-1031.eml",
+   "split": "dev",
+   "sha256": "983fb374b8a92eb0d048986ecd985c656a6433aa5dda3cd9b9287604c4e82091"
+  },
+  {
+   "path": "email/sample-1032.eml",
+   "split": "dev",
+   "sha256": "ee6309d5062ae05f83a6705e641ab7ca1acc814b6039509be8d016ec579096d2"
+  },
+  {
+   "path": "email/sample-1033.eml",
+   "split": "dev",
+   "sha256": "159373e784477ca9d485387257923719307f08c96c95ab65ebc86cb578b590f1"
+  },
+  {
+   "path": "email/sample-1034.eml",
+   "split": "dev",
+   "sha256": "1624b07387e7e17a4d531738db153aaa1491b83bccc812fae844a662d66fe724"
+  },
+  {
+   "path": "email/sample-1035.eml",
+   "split": "dev",
+   "sha256": "52c4ba9877e92f9f47123284d52031187a8664c0a494102d66a7f8bad40a35d2"
+  },
+  {
+   "path": "email/sample-1036.eml",
+   "split": "dev",
+   "sha256": "829514309559106eb797de8f5a7da6a50429848986e7eeff553c9eb47749a052"
+  },
+  {
+   "path": "email/sample-1037.eml",
+   "split": "dev",
+   "sha256": "7dd9944355a73159dbf8f36c44e4a6bf364897d22e22b2974a8104c9798660d4"
+  },
+  {
+   "path": "email/sample-1038.eml",
+   "split": "dev",
+   "sha256": "b299f732bf94b31855ce0042eb35095e83ceda1342212b9059628d89a81d9b39"
+  },
+  {
+   "path": "email/sample-1039.eml",
+   "split": "dev",
+   "sha256": "5c8921f90fcecf560472ac6b39f8ca0b9d1a4589f5b5ae937a1d561cdb77e397"
+  },
+  {
+   "path": "email/sample-1040.eml",
+   "split": "dev",
+   "sha256": "3e149598f371b0c8c71d3c25b5445d6e6901ae3f5cec211c66705df18a154dd7"
+  },
+  {
+   "path": "email/sample-1041.eml",
+   "split": "dev",
+   "sha256": "447d682f403c7c9cd39bd70cf1c94494761c2bca076b912a69398684a9a63889"
+  },
+  {
+   "path": "email/sample-1042.eml",
+   "split": "dev",
+   "sha256": "60ba3f3a17f2b8fb6d28852437070d20424446d1f0aacfc78137215436574945"
+  },
+  {
+   "path": "email/sample-1043.eml",
+   "split": "dev",
+   "sha256": "a6a61ad9673f45f0c2b9c5d12d60ca21c79d2a1efdeaf88aabdbac7fccff25c3"
+  },
+  {
+   "path": "email/sample-1044.eml",
+   "split": "dev",
+   "sha256": "ff3c9a49a017128feba5942d354f0114d5bd46eab3f26e60add6d9d45b60a039"
+  },
+  {
+   "path": "email/sample-1045.eml",
+   "split": "dev",
+   "sha256": "91b4c83a28fc32b37f93bc794e7270dc34c6de7926f8839654a6ee5c79d65a7c"
+  },
+  {
+   "path": "email/sample-1046.eml",
+   "split": "dev",
+   "sha256": "d836ac893f38ddcb384649603b8787ac12ee5a9a5fbe24751f93663f096a7803"
+  },
+  {
+   "path": "email/sample-1047.eml",
+   "split": "dev",
+   "sha256": "fce720e9d79d1ab5355848418af6ad6ca9b6c5b61f359294a89d9651141e0273"
+  },
+  {
+   "path": "email/sample-1048.eml",
+   "split": "dev",
+   "sha256": "e2dbb87349cd6538a80201d024c4036f79c79f557660a9632c410ee8ef63b5f8"
+  },
+  {
+   "path": "email/sample-1049.eml",
+   "split": "dev",
+   "sha256": "3e4f22cfdfd1a5f19b1a2faeb0395a068d402e4cad502eae7ce8350c9f11e321"
+  },
+  {
+   "path": "email/sample-1100.eml",
+   "split": "held-out",
+   "sha256": "3ee9a1b54fcb143e6a7ca7c6995c7465a6cd10ae44114384d8207333084e739e"
+  },
+  {
+   "path": "email/sample-1101.eml",
+   "split": "held-out",
+   "sha256": "9d5993ee6a72384071c9a726378493fac0f05f309d328dc8b23e141b246dfa1f"
+  },
+  {
+   "path": "email/sample-1102.eml",
+   "split": "held-out",
+   "sha256": "bb14a5adc4beac0c1a865ad890ec1b1a1efcb1680697c378ffbb7f168fe4e8d5"
+  },
+  {
+   "path": "email/sample-1103.eml",
+   "split": "held-out",
+   "sha256": "9a0841acaf7ffed0b317a1e4d0257dc317ad18ca96326776e8eee103f8be0ee6"
+  },
+  {
+   "path": "email/sample-1104.eml",
+   "split": "held-out",
+   "sha256": "704212232ece6a354fdec87fc89a6d1e834b0abc3de771f7088e69b13ee5e57c"
+  },
+  {
+   "path": "email/sample-1105.eml",
+   "split": "held-out",
+   "sha256": "024112e61b85b049cba77e7baf5ef5df8952737a177bf0f05a4c75a9448ee5d6"
+  },
+  {
+   "path": "email/sample-1106.eml",
+   "split": "held-out",
+   "sha256": "e81f2fa2fbf106bc169ec4e5665ed9b614124a248253431af396400237aacfd5"
+  },
+  {
+   "path": "email/sample-1107.eml",
+   "split": "held-out",
+   "sha256": "3691b5be4183dd81005357661812dca3e8531968062cae1b77885fac42928983"
+  },
+  {
+   "path": "email/sample-1108.eml",
+   "split": "held-out",
+   "sha256": "f75d6924c0143ed2296d1534199eb227ad61173b563d5bd78ed196999f9e5fb7"
+  },
+  {
+   "path": "email/sample-1109.eml",
+   "split": "held-out",
+   "sha256": "0034ee83145368c0b3ce17d7266e0959a7962ba24c81aaf040cd32f156c1f52b"
+  },
+  {
+   "path": "email/sample-1110.eml",
+   "split": "held-out",
+   "sha256": "cec3e5c7c654671828400892d698f4ccbe0f995450aeb1eafe83e25ec05fd920"
+  },
+  {
+   "path": "email/sample-1111.eml",
+   "split": "held-out",
+   "sha256": "43b342b324db52f88341f519bdfcaf394c51470111b071e548f0b98e39d59ed8"
+  },
+  {
+   "path": "email/sample-1112.eml",
+   "split": "held-out",
+   "sha256": "bc7c74cbbc183ebdfd12d30c41cd6a74bf8d2850e7034d9aa199d0a591bcc60d"
+  },
+  {
+   "path": "email/sample-1113.eml",
+   "split": "held-out",
+   "sha256": "37ab499d8801a7724652448a03017299f1dbb38f9403dc0abc6ab7da964591a6"
+  },
+  {
+   "path": "email/sample-1114.eml",
+   "split": "held-out",
+   "sha256": "435dfe724a6450027250a8769bf5e11a6aa5fa81a92fe906697e9fca93b607a1"
+  },
+  {
+   "path": "email/sample-1115.eml",
+   "split": "held-out",
+   "sha256": "055b86540b3f85193db5d84f0631cabb141167f955a5c3ac78bf6dd0f8624069"
+  },
+  {
+   "path": "email/sample-1116.eml",
+   "split": "held-out",
+   "sha256": "8b8fe46508735e8f4d5ce05f931db57ecf7084a942ec866fccf38c027eb6f053"
+  },
+  {
+   "path": "email/sample-1117.eml",
+   "split": "held-out",
+   "sha256": "8e5dd21ae2052dcf54cb95ff4a8450e554cd992ea2aa0b7ccd6026b60d4dc2a0"
+  },
+  {
+   "path": "email/sample-1118.eml",
+   "split": "held-out",
+   "sha256": "09888d6ce827d2e28bfa773743bf189391abb96befdeecdbf382f8128e1c99b9"
+  },
+  {
+   "path": "email/sample-1119.eml",
+   "split": "held-out",
+   "sha256": "8b7aead96f865040bfc5684fccd520d87aea92ac9d025dbfb45cc2da7414b1c2"
+  },
+  {
+   "path": "email/sample-1120.eml",
+   "split": "held-out",
+   "sha256": "1e2eb7d0b087e978d94f1ac027df44bd76e55bfeae3dc9a85b05b93abce6f381"
+  },
+  {
+   "path": "email/sample-1121.eml",
+   "split": "held-out",
+   "sha256": "05fb98b97e7e05f77f76c35a667a9a56ba514a2dee03dcaffb7418d0ab1314ce"
+  },
+  {
+   "path": "email/sample-1122.eml",
+   "split": "held-out",
+   "sha256": "93a5f3bb33b086cbae0bb2557ba5e8beb119c0f3f73c84b6789f31b19eabc1d8"
+  },
+  {
+   "path": "email/sample-1123.eml",
+   "split": "held-out",
+   "sha256": "e5456153cefb87a2fb996bbd78a88897ba9805cf3c6af96215be9d2f84b0f577"
+  },
+  {
+   "path": "email/sample-1124.eml",
+   "split": "held-out",
+   "sha256": "ad9e50b28cf6e917c227b193b7034e04b91cdde4c823226f24cddb57b1ec1262"
+  },
+  {
+   "path": "email/sample-1125.eml",
+   "split": "held-out",
+   "sha256": "d06312434025a0f3ff83deb4f2c8e71fac601240ad1acee53a542cadae53166b"
+  },
+  {
+   "path": "email/sample-1126.eml",
+   "split": "held-out",
+   "sha256": "3a9e0f7663b5c2e0b7b33eb035db433bf5b77521407ff008d351f5c396169920"
+  },
+  {
+   "path": "email/sample-1127.eml",
+   "split": "held-out",
+   "sha256": "344d614f30a2685c3a0b6c2d5ea137949cad8fc02ae875996fec1bfb3a884175"
+  },
+  {
+   "path": "email/sample-1128.eml",
+   "split": "held-out",
+   "sha256": "3d0f90c564a962271a343941a3402729fdf76f342a66086f1525583230d12528"
+  },
+  {
+   "path": "email/sample-1129.eml",
+   "split": "held-out",
+   "sha256": "dd491384a2b0e504e59ca6d50b3d425943ff24605c9d90c9ea781d281543ff71"
+  },
+  {
+   "path": "email/sample-1130.eml",
+   "split": "held-out",
+   "sha256": "f5812c73b6aed10c088112151b424d06e4f6321f84d87cba84152ba6571aa566"
+  },
+  {
+   "path": "email/sample-1131.eml",
+   "split": "held-out",
+   "sha256": "e41fb271e2025dbca023011d76d25c0a68d2d44432a755bd9fadd27399c03910"
+  },
+  {
+   "path": "email/sample-1132.eml",
+   "split": "held-out",
+   "sha256": "5aae7b9522c7e825be46b279830e87328f704ada9918158e3a50c7af4fb4cfb7"
+  },
+  {
+   "path": "email/sample-1133.eml",
+   "split": "held-out",
+   "sha256": "db208b07b27c6c6233e59ad4fcad90183495fb934ed1ca8c40bceb93259539a8"
+  },
+  {
+   "path": "email/sample-1134.eml",
+   "split": "held-out",
+   "sha256": "29b2e0629c788022f2008a58ecf6adbcdd5c48a133cbcfd50722eb6169d98d1f"
+  },
+  {
+   "path": "email/sample-1135.eml",
+   "split": "held-out",
+   "sha256": "1b7288257fdec57c80d3e3705827e6770bcd80d148522c8b01502c90f38e3fe2"
+  },
+  {
+   "path": "email/sample-1136.eml",
+   "split": "held-out",
+   "sha256": "f589d748a7e26a71c5c6d40024b89e6849f73dec50b5a381d58bf9947b9effa2"
+  },
+  {
+   "path": "email/sample-1137.eml",
+   "split": "held-out",
+   "sha256": "831b80616262c347a5f91c54fe30239149abca9eb65a71011f6ea9e1c0a73e18"
+  },
+  {
+   "path": "email/sample-1138.eml",
+   "split": "held-out",
+   "sha256": "1f9c54fd4e2ef517d9e53329fe9e62fad03a061ffa9625b2061e047df58bef7a"
+  },
+  {
+   "path": "email/sample-1139.eml",
+   "split": "held-out",
+   "sha256": "d834aca0e76c74241802be5546075c8516898bfb043efced3e2c11b80a98e8e2"
+  },
+  {
+   "path": "email/sample-1140.eml",
+   "split": "held-out",
+   "sha256": "84429f600ef5638c89b452e998dd1ebcd953ca74e66934100bf69f4756a36448"
+  },
+  {
+   "path": "email/sample-1141.eml",
+   "split": "held-out",
+   "sha256": "d8626c826d7be54bc13beb197914d39edaed871ae34dd18a45cfa700d4e23f7d"
+  },
+  {
+   "path": "email/sample-1142.eml",
+   "split": "held-out",
+   "sha256": "dec65764e2b0259d2b93971c16cfa9bce4d4567abdb1dc58eb8b831d83589905"
+  },
+  {
+   "path": "email/sample-1143.eml",
+   "split": "held-out",
+   "sha256": "33549d6e1892d05515e068ac9f1ac6cd6046d2ace294452765798d7997c6d911"
+  },
+  {
+   "path": "email/sample-1144.eml",
+   "split": "held-out",
+   "sha256": "e559470ae6effebddbe711d09d46e2ca132c891ce029351796dcbd7c4f372721"
+  },
+  {
+   "path": "email/sample-1145.eml",
+   "split": "held-out",
+   "sha256": "079eb2d4d083bc46cbecfe68b2ad8533a491fbb76ac1f3bbcf070ad62dc9af9e"
+  },
+  {
+   "path": "email/sample-1146.eml",
+   "split": "held-out",
+   "sha256": "698faba90633925fabc70166012ce8d71f0778e0ab88b9aba640eca6ea5835a8"
+  },
+  {
+   "path": "email/sample-1147.eml",
+   "split": "held-out",
+   "sha256": "3eff38da403090558093ef58ebd4a86004ea9dd408a38d4b5d3a48cc71beea54"
+  },
+  {
+   "path": "email/sample-1148.eml",
+   "split": "held-out",
+   "sha256": "9b35e104c57ce19f1fd3b44ae44df48d6c62beea1508edb8e0547ea661fc6553"
+  },
+  {
+   "path": "email/sample-1149.eml",
+   "split": "held-out",
+   "sha256": "75966322dae6fafcfc259ca724ee4531b4abcd8960872514a18b0690cbbec578"
+  },
+  {
+   "path": "email/sample-1150.eml",
+   "split": "held-out",
+   "sha256": "53599257242485d2b6d4c7dd76f910322eb12ecf5ced3dbda89e7999c93225d3"
+  },
+  {
+   "path": "email/sample-1151.eml",
+   "split": "held-out",
+   "sha256": "bef75e7cd10a2c84af458204e5691d455c722f155e245db841e49954e02a3830"
+  },
+  {
+   "path": "email/sample-1152.eml",
+   "split": "held-out",
+   "sha256": "b05592efd7ae694fc784fc8c02c896281c3c9cc7276910dd9d505be7c662a707"
+  },
+  {
+   "path": "email/sample-1153.eml",
+   "split": "held-out",
+   "sha256": "4404f0ec281baa5ea64eb2690e52355ad2ac47cd983772da0ace39be86dc1420"
+  },
+  {
+   "path": "email/sample-1154.eml",
+   "split": "held-out",
+   "sha256": "1ca2dd917312f9899f8e53f9cf67707581c794bb873155db3ccae54295326e58"
+  },
+  {
+   "path": "email/sample-1155.eml",
+   "split": "held-out",
+   "sha256": "e8933ada7231db324f345476a19c4d4e5627975c8e9c7a06b83df50ec2bf5215"
+  },
+  {
+   "path": "email/sample-1156.eml",
+   "split": "held-out",
+   "sha256": "88430319842ab716e7f0fc59874857d022098b97a74390421be76f22dda63bc6"
+  },
+  {
+   "path": "email/sample-1157.eml",
+   "split": "held-out",
+   "sha256": "7b853c15fb888196b4ffa5829fa79f12e07f1ec08f5ba3e75842732bfc3126e5"
+  },
+  {
+   "path": "email/sample-1158.eml",
+   "split": "held-out",
+   "sha256": "078bc1f545a1c08d8865e498f69bf88d20f776b557fc4a25381d52147cdd452b"
+  },
+  {
+   "path": "email/sample-1159.eml",
+   "split": "held-out",
+   "sha256": "6f42f77a19c314aa766d57a3d7e0890cd41fcf2b7ac9ea34a61921e87f39c7aa"
+  },
+  {
+   "path": "email/sample-1160.eml",
+   "split": "held-out",
+   "sha256": "ced237ed295b27ec14ffc10d2556c4574a64e5e2fb044349d580917fd03289ed"
+  },
+  {
+   "path": "email/sample-1161.eml",
+   "split": "held-out",
+   "sha256": "bb2a3eb5b8de9699368884a7dee79add3f4b793f63d410b28a52d9d7ea8216cd"
+  },
+  {
+   "path": "email/sample-1162.eml",
+   "split": "held-out",
+   "sha256": "fa7fbaa21811f34baa924e4215da70a2e5ea59adec0f44752b7379b6c6048416"
+  },
+  {
+   "path": "email/sample-1163.eml",
+   "split": "held-out",
+   "sha256": "d822f8507ca0e73f846292328d97bb510dd1d2289f9d021a2e8f733d0380a271"
+  },
+  {
+   "path": "email/sample-1164.eml",
+   "split": "held-out",
+   "sha256": "a469a828f1d3f98541954dcca2711d636ee08c78a90eec5f7bf32bad15b00409"
+  },
+  {
+   "path": "email/sample-1165.eml",
+   "split": "held-out",
+   "sha256": "2a2091a28129929859ead4eccdbb26e9df10d8d87fcd7bfc39bc15eb764ab493"
+  },
+  {
+   "path": "email/sample-1166.eml",
+   "split": "held-out",
+   "sha256": "7569feeaa9a2ac5b01ff0c1ca8790a300d376ac2a67ad9399811778f2359ecf2"
+  },
+  {
+   "path": "email/sample-1167.eml",
+   "split": "held-out",
+   "sha256": "d8b451a7af0226a9162865eba2a4ca137bf8124e9502efa857d3862c9f09168b"
+  },
+  {
+   "path": "email/sample-1168.eml",
+   "split": "held-out",
+   "sha256": "905f33a3bb8cdedba77bbb7d9e4215321d60bbc449bb36dbaabe1f57d35eaa50"
+  },
+  {
+   "path": "email/sample-1169.eml",
+   "split": "held-out",
+   "sha256": "d765bc1a4584535a27e43ec3bce5269ed7893ef963651cb35cf63b3910d34306"
+  },
+  {
+   "path": "email/sample-1170.eml",
+   "split": "held-out",
+   "sha256": "b130321e1db38d29432d7b5769830527e89e23ecf2ea6b525805f340d002dbb7"
+  },
+  {
+   "path": "email/sample-1171.eml",
+   "split": "held-out",
+   "sha256": "c10d7429d6ea0cf0a0230c76ab4a68efb3c7ed1f7e70ed619c3f695cf6f34960"
+  },
+  {
+   "path": "email/sample-1172.eml",
+   "split": "held-out",
+   "sha256": "fb6f95582e3e8014af25471dee303963d91287c44691b4ba09a8e5f27e30cfa8"
+  },
+  {
+   "path": "email/sample-1173.eml",
+   "split": "held-out",
+   "sha256": "cafffaaf824c1304b961744cad8ae934d12c7f63b0fa77f7f118d3bc772498b2"
+  },
+  {
+   "path": "email/sample-1174.eml",
+   "split": "held-out",
+   "sha256": "cb3d8e05449a2bef892f74494b28653062aff9344cf12b46785d49b1a3842af6"
+  },
+  {
+   "path": "email/sample-1175.eml",
+   "split": "held-out",
+   "sha256": "d3bf6767f856294bf9a70ab12743eb272ad6d60750d55c797b30579424e57a9e"
+  },
+  {
+   "path": "email/sample-1176.eml",
+   "split": "held-out",
+   "sha256": "a1df223c1e2902fbdc07dd0e77eb89df8342deaa36f5fda18bd282a55dbd9196"
+  },
+  {
+   "path": "email/sample-1177.eml",
+   "split": "held-out",
+   "sha256": "f33ad8041e4428bf44ad2f74799ea9190ef8439f8f2055b68aa817b0f8d15563"
+  },
+  {
+   "path": "email/sample-1178.eml",
+   "split": "held-out",
+   "sha256": "c70a84a359f9a61c43c325abd187d3c4d328b99685f4593354a26ea66d9ff0a4"
+  },
+  {
+   "path": "email/sample-1179.eml",
+   "split": "held-out",
+   "sha256": "d252a1a275c12e41dd4df0d9b90e71c176aa276b5ee21d0a43bfac807f92286d"
+  },
+  {
+   "path": "email/sample-1180.eml",
+   "split": "held-out",
+   "sha256": "ccb7fea356e1a1d1b8409699f39dec9131639cd20fd0f6f428f7526c15b96746"
+  },
+  {
+   "path": "email/sample-1181.eml",
+   "split": "held-out",
+   "sha256": "485f17e423d42ce30aae5ebf6d5326550cbd336eb76569fa86090ebf616d34c1"
+  },
+  {
+   "path": "email/sample-1182.eml",
+   "split": "held-out",
+   "sha256": "5c5b989b485d661dd19c9d90060e1ca0acc4f30c420dc5cc4cdaa52e2d465954"
+  },
+  {
+   "path": "email/sample-1183.eml",
+   "split": "held-out",
+   "sha256": "ee9093430c486f6daea68074006a938faaf1e7cc1f2db35319d0baa8048310b6"
+  },
+  {
+   "path": "email/sample-1184.eml",
+   "split": "held-out",
+   "sha256": "2a6dcf5033af101d1b3a2cd514a11903b1528b4a855555226b3d699a4155c0a9"
+  },
+  {
+   "path": "email/sample-1185.eml",
+   "split": "held-out",
+   "sha256": "e91cdc6de34884bd2dc956219b3d9981aa9fb511ce34cb95be4401fad76c1dbd"
+  },
+  {
+   "path": "email/sample-1186.eml",
+   "split": "held-out",
+   "sha256": "9a68a8a6d59ace6db3506f1c0fa6d38dfd44b7a80bf65b76642a651b0d2e7198"
+  },
+  {
+   "path": "email/sample-1187.eml",
+   "split": "held-out",
+   "sha256": "8e4125321a031c16c87a22fe7e71c3ffd13d6912841438924706e9d31244136e"
+  },
+  {
+   "path": "email/sample-1188.eml",
+   "split": "held-out",
+   "sha256": "9fa9434f83c6bce9bebc098d9d38331a86d3e55c223be050952f8dd0287159fb"
+  },
+  {
+   "path": "email/sample-1189.eml",
+   "split": "held-out",
+   "sha256": "8bde750bd368ca6065510ee166f7e0d1846b44edb0548efe6438e10afc6ccb7d"
+  },
+  {
+   "path": "email/sample-1190.eml",
+   "split": "held-out",
+   "sha256": "5fb4cbe070d28534ec2ffdc559418e84169a0f7ddda6d72636bb0d28700aa600"
+  },
+  {
+   "path": "email/sample-1191.eml",
+   "split": "held-out",
+   "sha256": "3dd48699a13e9ec8a8fa07535533680d0f0de5db564c4bfc28a0972f0550157c"
+  },
+  {
+   "path": "email/sample-1192.eml",
+   "split": "held-out",
+   "sha256": "29d691b18faad92de3d3ffe789e52c44a4af487eac65aa75decc5ffe1a025e44"
+  },
+  {
+   "path": "email/sample-1193.eml",
+   "split": "held-out",
+   "sha256": "3a9687133736cfcccaf1fa60130d3b1486c75324a7245d4d2ab7c018145fe581"
+  },
+  {
+   "path": "email/sample-1194.eml",
+   "split": "held-out",
+   "sha256": "250ed76e840570f9d84a7d64b25d2c53d8159078265f41fb8e8ef9312d7cb70f"
+  },
+  {
+   "path": "email/sample-1195.eml",
+   "split": "held-out",
+   "sha256": "1b9d0c4451fa337d3aea58f3e5dc35b6654cca597c4150bfeee11d3a7f36e811"
+  },
+  {
+   "path": "email/sample-1196.eml",
+   "split": "held-out",
+   "sha256": "0e513c65a80e01c6acdcfae1da1fd9656ed09fea5244e1260b07b71795f2d6ee"
+  },
+  {
+   "path": "email/sample-1197.eml",
+   "split": "held-out",
+   "sha256": "963f3ee600ef5bcd7656649ce479804930b0d55845de95cb39a5ea222913e0f2"
+  },
+  {
+   "path": "email/sample-1198.eml",
+   "split": "held-out",
+   "sha256": "fa4e53150cccd6985491e6ce6006eff9aa1a8020265dc018488a869f8c964810"
+  },
+  {
+   "path": "email/sample-1199.eml",
+   "split": "held-out",
+   "sha256": "969f71f8b27037eb03ec11882827b392d6aeb3c2c8608fc33d8aaa579abb418a"
+  }
+ ]
+}

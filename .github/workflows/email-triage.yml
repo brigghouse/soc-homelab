@@ -1,0 +1,23 @@
+name: email-triage
+
+on:
+  push:
+    paths: ["tools/email-triage/**", ".github/workflows/email-triage.yml"]
+  pull_request:
+    paths: ["tools/email-triage/**", ".github/workflows/email-triage.yml"]
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/email-triage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (synthetic near misses and phish)
+        run: pip install pytest && pytest -q tests
+      - name: Pinned Phishing Pot evaluation (counts must match expected.json)
+        run: python eval/evaluate.py eval/data --check

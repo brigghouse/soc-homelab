@@ -1,0 +1,12 @@
+{
+  "dev": {
+    "malicious": 42,
+    "no indicators": 2,
+    "suspicious": 6
+  },
+  "held-out": {
+    "malicious": 48,
+    "no indicators": 7,
+    "suspicious": 45
+  }
+}

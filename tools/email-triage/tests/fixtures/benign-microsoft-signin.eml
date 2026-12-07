@@ -1,0 +1,8 @@
+Return-Path: <msonlineservicesteam@microsoft.com>
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=microsoft.com; dkim=pass header.d=microsoft.com; dmarc=pass header.from=microsoft.com
+From: Microsoft account team <account-security-noreply@accountprotection.microsoft.com>
+Subject: Microsoft account security info was added
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><a href="https://account.live.com/activity">Review recent activity</a></body></html>
