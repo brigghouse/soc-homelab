@@ -19,7 +19,7 @@ queries/          generated Splunk and Elastic queries (do not edit by hand)
 | [Domain privileged group enumeration with net.exe](sigma/proc_creation_win_net_domain_group_discovery.yml) | T1069.002 | Sysmon 1 / 4688 | low |
 | [Whoami privilege discovery from a script host](sigma/proc_creation_win_whoami_privilege_discovery.yml) | T1033 | Sysmon 1 / 4688 | low |
 | [Certutil used to download or decode](sigma/proc_creation_win_certutil_download.yml) | T1105, T1140 | Sysmon 1 / 4688 | high |
-| [Run key persistence to a user-writable path](sigma/registry_set_win_run_key_user_writable.yml) | T1547.001 | Sysmon 13 | medium |
+| [Run key persistence to a user-writable path or script interpreter](sigma/registry_set_win_run_key_user_writable.yml) | T1547.001 | Sysmon 13 | medium |
 | [LSASS memory read by an unexpected process](sigma/proc_access_win_lsass_memory_read.yml) | T1003.001 | Sysmon 10 | high |
 | [User account created](sigma/win_security_user_account_created.yml) | T1136 | Security 4720 | low |
 | [Member added to a privileged group](sigma/win_security_member_added_privileged_group.yml) | T1098 | Security 4728/4732/4756 | high |
@@ -41,6 +41,15 @@ tools/convert.sh            # regenerate queries/
 ```
 
 CI runs the same three steps: [`.github/workflows/detections.yml`](../.github/workflows/detections.yml). The build fails if a rule breaks the spec, misses a true positive, fires on a false positive, or if `queries/` is out of date.
+
+## Public replay
+
+CI also replays every rule against 11 pinned OTRF Security-Datasets recordings and fails on a missed expected detection or an unexpected match. Results, the three misses the first run found and how they were fixed: [../docs/07-public-replay.md](../docs/07-public-replay.md).
+
+```bash
+python public-replay/fetch.py public-replay/data
+python tools/replay_public.py public-replay/manifest.json public-replay/data --strict
+```
 
 ## How I write a rule
 

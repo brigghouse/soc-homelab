@@ -23,6 +23,10 @@ jobs:
         run: sigma check sigma/
       - name: Unit tests (true and false positive samples)
         run: pytest -q tests
+      - name: Replay public OTRF recordings (expected detections, no unexpected matches)
+        run: |
+          python public-replay/fetch.py public-replay/data
+          python tools/replay_public.py public-replay/manifest.json public-replay/data --strict
       - name: Converted queries are up to date
         run: |
           tools/convert.sh
