@@ -13,6 +13,8 @@ For a local Wazuh JSONL export, [`tools/wazuh-evidence-bundler/`](../tools/wazuh
 | [LAB-OBS-001](lab-observed/LAB-OBS-001-encoded-powershell.md) | Benign encoded PowerShell detection validation | T1059.001, T1027 | Benign true positive — authorized lab simulation |
 | [LAB-OBS-002](lab-observed/LAB-OBS-002-temporary-account.md) | Temporary disabled account creation and cleanup | T1136 | Benign true positive — authorized lab simulation |
 
+Public-dataset cases (OTRF recordings, not lab-observed): six analyst cases in [`public-dataset/`](public-dataset/README.md), covering DCSync, two LSASS dumps, fileless Run key persistence, remote WMI account creation and domain group discovery, each with a near miss or an alternative explanation.
+
 Suggested first three:
 
 1. **INC-001** — Failed-logon burst on `LAB\hprice` (T1110)
