@@ -44,7 +44,7 @@ CI runs the same three steps: [`.github/workflows/detections.yml`](../.github/wo
 
 ## Public replay
 
-CI also replays every rule against 11 pinned OTRF Security-Datasets recordings and fails on a missed expected detection or an unexpected match. Results, the three misses the first run found and how they were fixed: [../docs/07-public-replay.md](../docs/07-public-replay.md).
+CI also replays every rule against 13 pinned OTRF Security-Datasets recordings and fails on a missed expected detection or an unexpected match. Results, the three misses the first run found and how they were fixed: [../docs/07-public-replay.md](../docs/07-public-replay.md).
 
 ```bash
 python public-replay/fetch.py public-replay/data

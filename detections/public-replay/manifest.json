@@ -126,6 +126,30 @@
       "expect": [
         "win_security_user_account_created"
       ]
+    },
+    {
+      "id": "empire_psexec_dcerpc_tcp_svcctl",
+      "description": "Empire PsExec-style lateral movement: a service named Updater whose ImagePath starts hidden encoded PowerShell through %COMSPEC%",
+      "technique": "T1569.002",
+      "archive": "datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip",
+      "sha256": "8f40e7fc86bbbf31ebd50b3ba537cf0f4378392ae3e74de84bee00aeb0de1fa5",
+      "file": "empire_psexec_dcerpc_tcp_svcctl/empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json",
+      "expect": [
+        "win_system_service_install_suspicious_path",
+        "proc_creation_win_powershell_encoded_command"
+      ]
+    },
+    {
+      "id": "cmd_psexec_lsa_secrets_dump",
+      "description": "Sysinternals PsExec installs PSEXESVC from %SystemRoot% (near miss for the service rule) to dump LSA secrets",
+      "technique": "T1003.004",
+      "archive": "datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip",
+      "sha256": "c52e6145fefe37373a5274e2976ccf6d62e4d33e13c55dc1a2ce17f00506d1a6",
+      "file": "cmd_psexec_lsa_secrets_dump/cmd_psexec_lsa_secrets_dump_2020-10-1903305471.json",
+      "expect": [],
+      "incidental": {
+        "win_security_audit_log_cleared": "Security log cleared (EventID 1102) before the recording started; dataset preparation, not the technique under test"
+      }
     }
   ]
 }

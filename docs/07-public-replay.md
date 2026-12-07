@@ -1,14 +1,14 @@
 # Replaying the Sigma rules against public recordings
 
-The unit tests in `detections/tests` show that each rule fires on hand-written true positives and stays quiet on hand-written near misses. They do not show how a rule behaves inside a real host log, where one attack step sits among thousands of ordinary events. This replay does that, on 11 recordings (74,275 events) from the [OTRF Security-Datasets](https://github.com/OTRF/Security-Datasets) project.
+The unit tests in `detections/tests` show that each rule fires on hand-written true positives and stays quiet on hand-written near misses. They do not show how a rule behaves inside a real host log, where one attack step sits among thousands of ordinary events. This replay does that, on 13 recordings (78,909 events) from the [OTRF Security-Datasets](https://github.com/OTRF/Security-Datasets) project.
 
-**Evidence class: public dataset.** The recordings were made by the OTRF authors in their own lab in 2020. They are not my telemetry and not production data, and 11 recordings are not enough to estimate a false-positive rate. What they do give is a fixed, reproducible check that anyone can re-run.
+**Evidence class: public dataset.** The recordings were made by the OTRF authors in their own lab in 2020. They are not my telemetry and not production data, and 13 recordings are not enough to estimate a false-positive rate. What they do give is a fixed, reproducible check that anyone can re-run.
 
 ## How to run it
 
 ```bash
 cd detections
-python public-replay/fetch.py public-replay/data      # downloads 6.6 MB, checks SHA-256
+python public-replay/fetch.py public-replay/data      # downloads about 7 MB, checks SHA-256
 python tools/replay_public.py public-replay/manifest.json public-replay/data --strict
 ```
 
@@ -22,7 +22,7 @@ The tool sends each event only to the rules written for its log source: Sysmon e
 |---|---|---:|---|---|---|
 | psh_lsass_memory_dump_comsvcs | T1003.001 | 184 | LSASS memory read | **missed** | detected, 2 of 68 routed events |
 | rdp_interactive_taskmanager_lsass_dump | T1003.001 | 5,489 | LSASS memory read | **missed** | detected, 3 of 1,962 routed events |
-| empire_dcsync_dcerpc_drsuapi_DsGetNCChanges | T1003.006 | 8,465 | DCSync replication rights | detected | detected, 3 of 314 |
+| empire_dcsync_dcerpc_drsuapi_DsGetNCChanges | T1003.006 | 8,465 | DCSync replication rights | detected | detected, 3 of 381 |
 | covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges | T1003.006 | 869 | DCSync replication rights | detected | detected, 3 of 193 |
 | empire_persistence_registry_modification_run_keys_standard_user | T1547.001 | 40,569 | Run key persistence | **missed** | detected, 1 of 5,376 |
 | empire_schtasks_creation_standard_user | T1053.005 | 1,297 | Scheduled task from a suspicious path | detected | detected, 1 of 1 |
@@ -31,8 +31,10 @@ The tool sends each event only to the rules written for its log source: Sysmon e
 | empire_wmic_add_user_backdoor | T1136.001 | 12,278 | User account created | detected | detected, 1 of 6,138 |
 | empire_shell_net_localgroup_administrators | T1069.001 | 884 | none: local group, near miss for the domain rule | quiet | quiet |
 | cmd_bitsadmin_download_psh_script | T1197 | 424 | none: BITS, near miss for the certutil rule | quiet | quiet |
+| empire_psexec_dcerpc_tcp_svcctl | T1569.002 | 4,348 | Service install from a suspicious path, and encoded PowerShell | added later | detected, 1 of 10 and 1 of 6 |
+| cmd_psexec_lsa_secrets_dump | T1003.004 | 286 | none: Sysinternals PsExec installs PSEXESVC from `%SystemRoot%`, near miss for the service rule | added later | quiet |
 
-Across all 11 recordings and 13 rules there were no unexpected matches. Two recordings contain a Security log clear (event 1102) that the dataset authors ran before recording; the log-clear rule fires on it correctly, and the manifest lists it as incidental activity with that reason rather than counting it as a detection of the technique under test.
+Across all 13 recordings and 13 rules there were no unexpected matches. Three recordings contain a Security log clear (event 1102) that the dataset authors ran before recording; the log-clear rule fires on it correctly, and the manifest lists it as incidental activity with that reason rather than counting it as a detection of the technique under test.
 
 ## What the first run found
 
@@ -44,6 +46,10 @@ Across all 11 recordings and 13 rules there were no unexpected matches. Two reco
 
 ## Limits
 
-- Six rules have no recording in this set: Kerberoasting RC4 tickets, privileged group membership, service install from a suspicious path, certutil download, whoami privilege discovery and audit log cleared as the technique under test. Their only evidence is still the unit samples.
+- Five rules have no recording in this set: Kerberoasting RC4 tickets, privileged group membership, certutil download, whoami privilege discovery and audit log cleared as the technique under test. Their only evidence is still the unit samples.
 - Counts are events in one host's export, not alerts in a SIEM, and say nothing about alert volume over a working day.
-- The fixes were written after seeing these recordings, so these 11 now act as regression tests, not as an independent test set.
+- The fixes were written after seeing the first 11 recordings, so those act as regression tests, not as an independent test set. The two PsExec recordings were added afterwards and passed without any rule change.
+
+## Export quirks the replay handles
+
+Adding the PsExec recordings showed two differences between this NXLog export and Sigma's field names: the provider is in `SourceName` (Sigma: `Provider_Name`), and some events give the channel as `security` instead of `Security`. Without handling them the service rule would have missed a real service install and the DCSync rule would have seen 314 instead of 381 Security events. The tool now maps `SourceName` to `Provider_Name` and compares channels without case; both are covered by a test. A SIEM's field mapping does the same job, and it is the kind of silent gap worth checking whenever a new log source is onboarded.

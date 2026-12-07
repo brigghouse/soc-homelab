@@ -47,7 +47,7 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`configs/sysmon/`](configs/sysmon) | My Sysmon configuration, tuned for this lab |
 | [`configs/wazuh/`](configs/wazuh) | Agent log collection and **custom detection rules** (`local_rules.xml`) |
 | [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
-| [`docs/07-public-replay.md`](docs/07-public-replay.md) | Rules replayed in CI against 11 public OTRF recordings (74,275 events): the first run found three misses, now fixed, and no unexpected matches |
+| [`docs/07-public-replay.md`](docs/07-public-replay.md) | Rules replayed in CI against 13 public OTRF recordings (78,909 events): the first run found three misses, now fixed, and no unexpected matches |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
 | [`incidents/`](incidents) | Report template, two redacted Wazuh lab-observed cases, six [public-dataset analyst cases](incidents/public-dataset/README.md) (DCSync, LSASS dumps, fileless Run key, remote WMI), one public-PCAP investigation, and clearly labelled tabletop exercises |
 | [`docs/06-shift-operations.md`](docs/06-shift-operations.md) | Analyst queue, prioritisation, case decisions and shift handover; the included exercise pack is explicitly tabletop/synthetic |
