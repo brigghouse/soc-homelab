@@ -43,7 +43,7 @@ Evaluated on 150 samples from [Phishing Pot](https://github.com/rf-peixoto/phish
 
 So 93 of 100 held-out phishing emails were flagged. Read this with three limits:
 
-- **There are no benign emails in this corpus**, so this is a detection rate, not a false-positive rate. The only benign checks are three synthetic near misses in the tests (a newsletter sent through an email service provider, an IT account-expiry notice, a real Microsoft security notice). They pass, but three hand-made emails don't measure how noisy the tool would be on a real inbox.
+- **There are no benign emails in this corpus**, so this is a detection rate, not a false-positive rate. The only benign checks are three synthetic near misses in the tests (a newsletter sent through an email service provider, an IT password-expiry notice, a real Microsoft security notice). They pass, but three hand-made emails don't measure how noisy the tool would be on a real inbox.
 - The corpus is mostly Portuguese, German and English consumer phishing; business email compromise is under-represented.
 - `python eval/evaluate.py --check` fails CI if the counts change, so any change to the weights has to update [`eval/expected.json`](eval/expected.json) on purpose.
 
