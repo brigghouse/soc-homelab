@@ -53,10 +53,22 @@ HERE = pathlib.Path(__file__).resolve().parent
 RULES_DIR = HERE.parent / "sigma"
 
 
+def normalise(event: dict) -> dict:
+    """Map export field names to the Sigma names the rules use.
+
+    NXLog exports (as in OTRF) name the provider ``SourceName``; Sigma rules
+    use ``Provider_Name``. Channel casing also varies between exports
+    ("security" and "Security"), so it is compared case-insensitively.
+    """
+    if "Provider_Name" not in event and "SourceName" in event:
+        event = {**event, "Provider_Name": event["SourceName"]}
+    return event
+
+
 def routed(rule: dict, event: dict) -> bool:
     """True when the event comes from the log source the rule is written for."""
     source = rule.get("logsource", {})
-    channel = event.get("Channel")
+    channel = str(event.get("Channel", "")).lower()
     try:
         event_id = int(event.get("EventID"))
     except (TypeError, ValueError):
@@ -66,12 +78,12 @@ def routed(rule: dict, event: dict) -> bool:
         if category not in CATEGORY_ROUTES:
             raise NotImplementedError(f"no route for category {category}")
         want_channel, want_ids = CATEGORY_ROUTES[category]
-        return channel == want_channel and event_id in want_ids
+        return channel == want_channel.lower() and event_id in want_ids
     service = source.get("service")
     if service:
         if service not in SERVICE_ROUTES:
             raise NotImplementedError(f"no route for service {service}")
-        return channel == SERVICE_ROUTES[service]
+        return channel == SERVICE_ROUTES[service].lower()
     return False
 
 
@@ -102,8 +114,9 @@ def replay(manifest: dict, data_dir: pathlib.Path) -> dict:
         routed_counts = Counter()
         hits: dict[str, list[int]] = {name: [] for name in rules}
         for line_number, event in read_events(path):
+            event = normalise(event)
             total += 1
-            channels[event.get("Channel", "?")] += 1
+            channels[str(event.get("Channel", "?")).lower()] += 1
             for name, rule in rules.items():
                 if routed(rule, event):
                     routed_counts[name] += 1
@@ -131,8 +144,8 @@ def replay(manifest: dict, data_dir: pathlib.Path) -> dict:
             "file": entry["file"],
             "technique": entry.get("technique"),
             "events": total,
-            "sysmon_events": channels[SYSMON],
-            "security_events": channels["Security"],
+            "sysmon_events": channels[SYSMON.lower()],
+            "security_events": channels["security"],
             "expected_rules": sorted(expected),
             "results": results,
         })

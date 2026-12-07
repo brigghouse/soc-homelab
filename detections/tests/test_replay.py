@@ -65,3 +65,16 @@ def test_strict_exit_code(tmp_path):
     assert main([str(ok), str(tmp_path), "--strict"]) == 0
     unexpected = _write(tmp_path, [ENCODED], [])
     assert main([str(unexpected), str(tmp_path), "--strict"]) == 1
+
+
+def test_export_quirks_are_normalised(tmp_path):
+    # NXLog exports name the provider SourceName and sometimes lower-case the channel.
+    service = {
+        "Channel": "system",
+        "EventID": 7045,
+        "SourceName": "Service Control Manager",
+        "ImagePath": "%COMSPEC% /C start /b powershell -noP -enc SQBmAA==",
+    }
+    manifest = _write(tmp_path, [service], ["win_system_service_install_suspicious_path"])
+    out = _outcomes(replay(json.loads(manifest.read_text()), tmp_path))
+    assert out["win_system_service_install_suspicious_path"] == "detected"
