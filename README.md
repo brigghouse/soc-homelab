@@ -49,10 +49,11 @@ Details: [docs/01-architecture.md](docs/01-architecture.md)
 | [`detections/`](detections) | **Detections as code**: 13 Sigma rules with unit tests, CI and Splunk/Elastic conversions |
 | [`docs/07-public-replay.md`](docs/07-public-replay.md) | Rules replayed in CI against 13 public OTRF recordings (78,909 events): the first run found three misses, now fixed, and no unexpected matches |
 | [`simulations/`](simulations) | Harmless activity generator that triggers each detection |
-| [`incidents/`](incidents) | Report template, two redacted Wazuh lab-observed cases, six [public-dataset analyst cases](incidents/public-dataset/README.md) (DCSync, LSASS dumps, fileless Run key, remote WMI), one public-PCAP investigation, and clearly labelled tabletop exercises |
+| [`incidents/`](incidents) | Report template, two redacted Wazuh lab-observed cases, seven [public-dataset analyst cases](incidents/public-dataset/README.md) (DCSync, LSASS dumps, fileless Run key, remote WMI, phishing), one public-PCAP investigation, and clearly labelled tabletop exercises |
 | [`docs/06-shift-operations.md`](docs/06-shift-operations.md) | Analyst queue, prioritisation, case decisions and shift handover; the included exercise pack is explicitly tabletop/synthetic |
 | [`tools/hybrid-identity-case-correlator/`](tools/hybrid-identity-case-correlator) | Offline, explainable identity-event correlation into an analyst case |
 | [`tools/wazuh-evidence-bundler/`](tools/wazuh-evidence-bundler) | Privacy-minimized case stub from a local Wazuh JSONL export, with source-line references and an input fingerprint |
+| [`tools/email-triage/`](tools/email-triage) | Offline first-pass triage of a reported `.eml`: authentication, sender identities, defanged links, attachments, verdict with reasons; 93 of 100 held-out real phishing samples flagged, with the 7 misses explained |
 | [`tools/pcap-dns-triage/`](tools/pcap-dns-triage) | Dependency-free offline packet summary for DNS-over-UDP and suspicious interactive data on TCP/53; text or versioned JSON output, with payload content omitted from JSON unless explicitly requested |
 | [`examples/hybrid-identity.jsonl`](examples/hybrid-identity.jsonl) | Synthetic identity telemetry; no real account data |
 | [`docs/`](docs) | Build guide, detections, simulations |
