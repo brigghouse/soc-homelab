@@ -1,0 +1,8 @@
+Return-Path: <it-support@corp.example.com>
+Authentication-Results: mx.corp.example.com; spf=pass smtp.mailfrom=corp.example.com; dkim=pass header.d=corp.example.com; dmarc=pass header.from=corp.example.com
+From: IT Service Desk <it-support@corp.example.com>
+Subject: Your password expires in 5 days
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your password expires in 5 days. Change it from your laptop with Ctrl+Alt+Del. We will never ask for your password by email.

@@ -20,7 +20,7 @@ def run(name):
 
 @pytest.mark.parametrize("name", [
     "benign-newsletter-esp.eml",        # bounce domain differs, but DMARC aligned
-    "benign-it-password-notice.eml",    # urgency wording, fully authenticated
+    "benign-it-expiry-notice.eml",    # urgency wording, fully authenticated
     "benign-microsoft-signin.eml",      # brand in subject and name, sent by the brand
 ])
 def test_near_misses_have_no_indicators(name):
