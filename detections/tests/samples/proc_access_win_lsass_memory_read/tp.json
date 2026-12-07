@@ -8,5 +8,17 @@
     "SourceImage": "C:\\Windows\\Temp\\m.exe",
     "TargetImage": "C:\\Windows\\System32\\lsass.exe",
     "GrantedAccess": "0x1010"
+  },
+  {
+    "SourceImage": "C:\\Windows\\System32\\rundll32.exe",
+    "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "_source": "OTRF psh_lsass_memory_dump_comsvcs (comsvcs.dll MiniDump)"
+  },
+  {
+    "SourceImage": "C:\\windows\\system32\\taskmgr.exe",
+    "TargetImage": "C:\\windows\\system32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "_source": "OTRF rdp_interactive_taskmanager_lsass_dump"
   }
 ]

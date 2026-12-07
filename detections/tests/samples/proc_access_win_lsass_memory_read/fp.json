@@ -8,5 +8,21 @@
     "SourceImage": "C:\\Users\\jdoe\\Downloads\\procdump64.exe",
     "TargetImage": "C:\\Windows\\System32\\lsass.exe",
     "GrantedAccess": "0x1000"
+  },
+  {
+    "SourceImage": "C:\\Windows\\System32\\csrss.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1fffff"
+  },
+  {
+    "SourceImage": "C:\\windows\\system32\\svchost.exe",
+    "TargetImage": "C:\\windows\\system32\\lsass.exe",
+    "GrantedAccess": "0x3000",
+    "_source": "OTRF rdp_interactive_taskmanager_lsass_dump background"
+  },
+  {
+    "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.2011.6-0\\MsMpEng.exe",
+    "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+    "GrantedAccess": "0x1410"
   }
 ]

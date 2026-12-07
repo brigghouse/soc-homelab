@@ -6,6 +6,7 @@ references:
     - https://attack.mitre.org/techniques/T1003/001/
 author: Ian Brighouse
 date: 2026-12-02
+modified: 2026-12-07
 tags:
     - attack.credential-access
     - attack.t1003.001
@@ -21,11 +22,20 @@ detection:
             - '0x1438'
             - '0x143a'
             - '0x1fffff'
+    # Named system binaries only. Filtering the whole System32 folder hid
+    # rundll32.exe comsvcs.dll MiniDump and Task Manager dumps (OTRF replay).
     filter_system:
-        SourceImage|startswith:
-            - 'C:\Windows\System32\'
-            - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
-    condition: selection and not filter_system
+        SourceImage:
+            - 'C:\Windows\System32\csrss.exe'
+            - 'C:\Windows\System32\wininit.exe'
+            - 'C:\Windows\System32\services.exe'
+            - 'C:\Windows\System32\svchost.exe'
+            - 'C:\Windows\System32\lsm.exe'
+            - 'C:\Windows\System32\wbem\WmiPrvSE.exe'
+    filter_defender:
+        SourceImage|startswith: 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+    condition: selection and not 1 of filter_*
 falsepositives:
-    - EDR or backup agents installed outside System32; add them to the filter by full path
+    - EDR or backup agents; add them to a filter by full path
+    - An administrator creating an LSASS dump in Task Manager for support; confirm the request and protect the dump file
 level: high
